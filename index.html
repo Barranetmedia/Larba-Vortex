@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Larba Vortex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <section id="login-view" class="login-screen">
+    <div class="login-inner">
+      <p class="eyebrow">Baranet Media · Nature Indonesia</p>
+      <h1 class="brand-title">Larba Vortex</h1>
+      <p class="brand-subtitle">Kerjakan ini tiap hari ya guys ya</p>
+      <button id="btn-google-login" class="btn-primary">
+        Masuk dengan Google
+      </button>
+      <p id="login-error" class="login-error hidden"></p>
+    </div>
+  </section>
+
+  <!-- APP VIEW -->
+  <div id="app-view" class="app-shell hidden">
+    <header class="app-header">
+      <div class="header-left">
+        <h1 class="app-title">Larba Vortex</h1>
+        <p class="app-subtitle">Kerjakan ini tiap hari ya guys ya</p>
+      </div>
+      <div class="header-right">
+        <span id="user-email" class="user-email"></span>
+        <button id="btn-refresh" class="btn-ghost" title="Muat ulang data">Refresh</button>
+        <button id="btn-logout" class="btn-ghost">Keluar</button>
+      </div>
+    </header>
+
+    <!-- TABS -->
+    <nav class="tabs" id="status-tabs" aria-label="Filter status">
+      <button class="tab active" data-tab="attention">Need Your Attention</button>
+      <button class="tab" data-tab="ongoing">On-going</button>
+      <button class="tab" data-tab="retur">Retur</button>
+      <button class="tab" data-tab="delivered">Delivered</button>
+      <button class="tab" data-tab="hilang">Hilang</button>
+      <button class="tab" data-tab="all">Semua</button>
+    </nav>
+
+    <!-- CONTROLS -->
+    <section class="controls">
+      <div class="search-wrap">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Cari resi, nama penerima, atau no. HP (cari seluruh database)..."
+          autocomplete="off"
+        />
+      </div>
+      <div class="filter-row">
+        <select id="filter-sumber" aria-label="Filter ekspedisi">
+          <option value="all">Semua Ekspedisi</option>
+          <option value="SPX">SPX</option>
+          <option value="Mengantar">Mengantar</option>
+        </select>
+        <select id="filter-cs" aria-label="Filter CS">
+          <option value="all">Semua CS</option>
+        </select>
+        <input
+          id="filter-date-from"
+          type="date"
+          value="2026-11-20"
+          aria-label="Dari tanggal closing"
+          title="Filter mulai tanggal closing"
+        />
+      </div>
+    </section>
+
+    <!-- META BAR -->
+    <div class="meta-bar">
+      <span id="result-info">Memuat data...</span>
+      <span id="mode-hint" class="mode-hint">Terbaru di atas</span>
+    </div>
+
+    <!-- LIST -->
+    <main id="orders-list" class="orders-list"></main>
+
+    <div id="load-more-wrap" class="load-more-wrap hidden">
+      <button id="btn-load-more" class="btn-secondary">Muat lebih banyak</button>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL & FOTO BUKTI -->
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <p id="modal-sumber" class="eyebrow"></p>
+          <h2 id="modal-resi" class="modal-title"></h2>
+        </div>
+        <button id="modal-close" class="btn-ghost">Tutup</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

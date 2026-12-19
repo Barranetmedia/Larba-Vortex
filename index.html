@@ -721,7 +721,7 @@
 
   </div>
 
-  <!-- SLIDE-UP FROSTED BOTTOM SHEET (Detail, Foto Bukti & Timeline Log Feedback CS) -->
+  <!-- SLIDE-UP FROSTED BOTTOM SHEET (Detail, Live SPX, Foto Bukti & Log CS) -->
   <div id="trackDrawerOverlay" aria-hidden="true" class="drawer-overlay fixed inset-0 z-50 backdrop-blur-sm flex flex-col justify-end items-center">
     <div id="drawerBackdrop" class="w-full flex-1"></div>
     <div role="dialog" aria-modal="true" aria-label="Detail Paket" class="drawer-sheet w-full max-w-[620px] max-h-[88vh] rounded-t-3xl px-5 sm:px-6 pt-4 pb-10 flex flex-col">
@@ -828,7 +828,6 @@
     var STORAGE_BUCKET = 'bukti-retur';
     var ATTENTION_MIN_DATE = '2026-11-20';
     var PAGE_SIZE = 50;
-    var SPX_API_URL = 'https://script.google.com/macros/s/AKfycbyZo8dEMfDcS84-WDwZiZeZS-WzdAwLOAyr_lU1TAovOZdW7PV0Qh338mhNJRDOKua1oA/exec';
     var spxTrackingCache = {};
 
     var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
@@ -1123,7 +1122,6 @@
       logoutBtn.classList.add('inline-flex');
       document.getElementById('userEmailCaption').textContent = 'Masuk sebagai ' + currentUserEmail;
 
-      // Default tab: Lacak Resi
       switchTab('tabTrack');
       resetCornerActiveMonth(false);
       loadCsOptions();
@@ -1202,7 +1200,7 @@
     }
 
     // =========================================================================
-    // 4. TAB 1: LACAK RESI (Multi-Query + Filter Dropdown CS + Harga COD)
+    // 4. TAB 1: LACAK RESI
     // =========================================================================
     function renderEmptyTrackState() {
       document.getElementById('statusLine').textContent = 'Menunggu pencarian';
@@ -1357,7 +1355,7 @@
               : '') +
 
             '<div class="flex flex-wrap items-center gap-2 mt-3">' +
-              '<button type="button" onclick="openOrderDrawerByIdx(' + idx + ', \'track\')" class="lotus-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-semibold text-lotus-accent hover:text-lotus-primary cursor-pointer">' +
+              '<button type="button" onclick="openOrderDrawerByIdx(' + idx + ')" class="lotus-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-semibold text-lotus-accent hover:text-lotus-primary cursor-pointer">' +
                 '<span class="w-1.5 h-1.5 rounded-full radar-pulse-dot"></span>' +
                 '<span>Detail &amp; Log CS</span>' +
               '</button>' +
@@ -1401,7 +1399,7 @@
     });
 
     // =========================================================================
-    // 5. TAB 2: NEEDS YOUR ATTENTION (Berisiko & Retur Baru)
+    // 5. TAB 2: NEEDS YOUR ATTENTION
     // =========================================================================
     async function loadAttentionData() {
       var res = await sb
@@ -1430,7 +1428,6 @@
         return classifyOrder(o).isRisk && byCs(o);
       });
 
-      // Retur: HANYA retur baru yang belum dilengkapi oleh CS (retur_completed_at IS NULL)
       var returItems = attentionOrders.filter(function (o) {
         return classifyOrder(o).isRetur && !o.retur_completed_at && byCs(o);
       });
@@ -1655,7 +1652,7 @@
     }
 
     // =========================================================================
-    // 6. TAB 3: CS CORNER (Statistik, Grafik, 6 Wilayah)
+    // 6. TAB 3: CS CORNER
     // =========================================================================
     function resetCornerActiveMonth(triggerLoad) {
       var now = new Date();
@@ -1859,44 +1856,8 @@
     }
 
     // =========================================================================
-    // 6B. LIVE TRACKING SPX (Apps Script JSONP)
+    // 6B. LIVE TRACKING SPX (Supabase Edge Function: track-spx)
     // =========================================================================
-    function spxJsonpRequest(params, callback) {
-      var callbackName = 'spx_cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
-      var script = document.createElement('script');
-      var done = false;
-      var timer = setTimeout(function () {
-        if (done) return;
-        done = true;
-        delete window[callbackName];
-        if (script.parentNode) document.body.removeChild(script);
-        callback(new Error('Koneksi ke server SPX timeout.'));
-      }, 15000);
-
-      window[callbackName] = function (data) {
-        if (done) return;
-        done = true;
-        clearTimeout(timer);
-        delete window[callbackName];
-        if (script.parentNode) document.body.removeChild(script);
-        callback(null, data);
-      };
-
-      var query = Object.keys(params).map(function (k) {
-        return k + '=' + encodeURIComponent(params[k]);
-      }).join('&');
-      script.src = SPX_API_URL + '?' + query + '&callback=' + callbackName;
-      script.onerror = function () {
-        if (done) return;
-        done = true;
-        clearTimeout(timer);
-        delete window[callbackName];
-        if (script.parentNode) document.body.removeChild(script);
-        callback(new Error('Gagal memuat data live SPX.'));
-      };
-      document.body.appendChild(script);
-    }
-
     function renderSpxLiveBox(data, fallbackLink) {
       var riwayat = data.riwayat || [];
       if (!riwayat.length) {
@@ -1945,7 +1906,7 @@
       return html;
     }
 
-    function loadSpxLiveTracking(resi, forceRefresh) {
+    async function loadSpxLiveTracking(resi, forceRefresh) {
       var box = document.getElementById('drawerSpxLiveBox');
       if (!box) return;
       var fallbackLink = buildTrackingLink('SPX', resi);
@@ -1962,14 +1923,17 @@
           '<div class="h-3.5 w-52 rounded shimmer-bar"></div>' +
         '</div>';
 
-      spxJsonpRequest({ action: 'track', resi: resi }, function (err, res) {
+      try {
+        var result = await sb.functions.invoke('track-spx', {
+          body: { resi: resi }
+        });
+
         var currentBox = document.getElementById('drawerSpxLiveBox');
         if (!currentBox || activeDrawerResi !== resi) return;
 
-        if (err || !res || !res.success) {
-          var errMsg = (res && res.authError)
-            ? 'Server Apps Script masih meminta sesi login lama (authError).'
-            : ((err && err.message) || (res && res.error) || 'Data live SPX belum tersedia.');
+        var res = result.data;
+        if (result.error || !res || !res.success) {
+          var errMsg = (result.error && result.error.message) || (res && res.error) || 'Data live SPX belum tersedia.';
           currentBox.innerHTML =
             '<div class="text-[12.5px]">' +
               '<p class="text-lotus-retur font-medium mb-1.5">' + escapeHtml(errMsg) + '</p>' +
@@ -1980,11 +1944,19 @@
 
         spxTrackingCache[resi] = res;
         currentBox.innerHTML = renderSpxLiveBox(res, fallbackLink);
-      });
+      } catch (err) {
+        var currentBoxErr = document.getElementById('drawerSpxLiveBox');
+        if (!currentBoxErr || activeDrawerResi !== resi) return;
+        currentBoxErr.innerHTML =
+          '<div class="text-[12.5px]">' +
+            '<p class="text-lotus-retur font-medium mb-1.5">' + escapeHtml(err.message || 'Gagal menghubungi Edge Function.') + '</p>' +
+            '<a href="' + escapeHtml(fallbackLink) + '" target="_blank" rel="noopener" class="text-lotus-accent underline underline-offset-4">Buka spx.co.id &nearr;</a>' +
+          '</div>';
+      }
     }
 
     // =========================================================================
-    // 7. BOTTOM SHEET DRAWER (Detail Paket, Foto OBS, Retur CS & Log Feedback)
+    // 7. BOTTOM SHEET DRAWER
     // =========================================================================
     function openOrderDrawerByIdx(idx) {
       var o = trackState.rows[idx];
@@ -2035,7 +2007,7 @@
             ? '<div class="pb-4 border-b border-[var(--hairline)]">' +
                 '<div class="flex items-center justify-between gap-2 mb-2.5">' +
                   '<p class="text-[11px] font-semibold uppercase tracking-wider text-lotus-accent">Live Tracking SPX</p>' +
-                  '<button type="button" onclick="loadSpxLiveTracking('' + String(o.resi || '').replace(/'/g, "\\'") + '', true)" class="text-[11px] font-medium text-lotus-secondary hover:text-lotus-primary cursor-pointer">Muat ulang</button>' +
+                  '<button type="button" data-resi="' + escapeHtml(o.resi) + '" onclick="loadSpxLiveTracking(this.dataset.resi, true)" class="text-[11px] font-medium text-lotus-secondary hover:text-lotus-primary cursor-pointer">Muat ulang</button>' +
                 '</div>' +
                 '<div id="drawerSpxLiveBox" class="text-[12.5px] text-lotus-muted">Memuat live tracking SPX...</div>' +
               '</div>'
@@ -2094,7 +2066,7 @@
           '</div>' +
         '</div>';
 
-      // Auto-load live tracking SPX jika resi SPX
+      // Auto-load live tracking SPX via Supabase Edge Function
       if ((o.sumber || '').toLowerCase().indexOf('spx') !== -1 || /^spxid/i.test(o.resi || '')) {
         loadSpxLiveTracking(o.resi, false);
       }

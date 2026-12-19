@@ -301,4 +301,171 @@ function renderOrders() {
     const trackingUrl = buildTrackingLink(row.sumber, row.resi);
     const waAtRisk = buildWaUrl(row, 'attention');
     const waRetur = buildWaUrl(row, 'retur');
-    const loc = [row.kecamatan, row.kota, row.provinsi].filter(Boolean).join(',
+    const loc = [row.kecamatan, row.kota, row.provinsi].filter(Boolean).join(', ');
+    const isRetur = ((row.status || '') + (row.status_mentah || '')).toLowerCase().match(/retur|rts|return/);
+
+    return `
+      <article class="order-row">
+        <div class="order-top">
+          <div>
+            <h3 class="order-name">${escapeHtml(row.nama || '(Tanpa Nama)')}</h3>
+            <p class="order-resi-line">
+              <strong>${escapeHtml(row.resi)}</strong>
+              <span>· ${escapeHtml(row.sumber || '-')}</span>
+              <span>· Closing ${escapeHtml(formatDateShort(row.closing_date))}</span>
+              ${row.cs ? `<span>· CS ${escapeHtml(row.cs)}</span>` : ''}
+            </p>
+          </div>
+          <span class="status-tag ${statusCls}">${escapeHtml(statusLabel)}</span>
+        </div>
+
+        <div class="order-meta">
+          <span>${escapeHtml(row.nama_barang || '-')}</span>
+          ${loc ? `<span>· ${escapeHtml(loc)}</span>` : ''}
+          ${row.no_hp ? `<span>· ${escapeHtml(row.no_hp)}</span>` : ''}
+        </div>
+
+        ${row.last_undelivered_note ? `
+          <div class="order-note">
+            <strong>Gagal terakhir${row.last_undelivered_date ? ` (${escapeHtml(row.last_undelivered_date)})` : ''}:</strong>
+            ${escapeHtml(row.last_undelivered_note)}
+          </div>
+        ` : ''}
+
+        <div class="order-actions">
+          <a class="action-link" href="${trackingUrl}" target="_blank" rel="noopener">Cek Resi</a>
+          ${waAtRisk && !isRetur ? `<a class="action-link wa" href="${waAtRisk}" target="_blank" rel="noopener">WA Gagal Kirim</a>` : ''}
+          ${waRetur && isRetur ? `<a class="action-link wa-retur" href="${waRetur}" target="_blank" rel="noopener">WA Retur</a>` : ''}
+          <button class="action-link" data-detail-idx="${idx}">Detail</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  ordersList.querySelectorAll('[data-detail-idx]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const row = state.rows[Number(btn.dataset.detailIdx)];
+      if (row) openModal(row);
+    });
+  });
+}
+
+function openModal(row) {
+  document.getElementById('modal-sumber').textContent = `${row.sumber || '-'} · ${row.status || row.status_mentah || '-'}`;
+  document.getElementById('modal-resi').textContent = row.resi || '-';
+
+  const undeliveredItems = [
+    ['1st Undelivered', row.first_undelivered_date, row.first_undelivered_note],
+    ['2nd Undelivered', row.second_undelivered_date, row.second_undelivered_note],
+    ['3rd Undelivered', row.third_undelivered_date, row.third_undelivered_note],
+    ['Last Undelivered', row.last_undelivered_date, row.last_undelivered_note]
+  ].filter(([, d, n]) => d || n);
+
+  const alamatLengkap = [row.alamat_detail, row.kecamatan, row.kota, row.provinsi].filter(Boolean).join(', ');
+  const photos = parsePhotoUrls(row.undelivered_photo_url);
+
+  document.getElementById('modal-body').innerHTML = `
+    <div class="detail-section">
+      <p class="detail-label">Penerima</p>
+      <div><strong>${escapeHtml(row.nama || '-')}</strong> ${row.no_hp ? `· ${escapeHtml(row.no_hp)}` : ''}</div>
+      <div>${escapeHtml(alamatLengkap || '-')}</div>
+    </div>
+    <div class="detail-section">
+      <p class="detail-label">Produk & CS</p>
+      <div>${escapeHtml(row.nama_barang || '-')}</div>
+      <div>CS: ${escapeHtml(row.cs || '-')} ${row.no_pesanan ? `· No. Pesanan: ${escapeHtml(row.no_pesanan)}` : ''}</div>
+    </div>
+    <div class="detail-section">
+      <p class="detail-label">Timeline</p>
+      <div>Create Order: ${escapeHtml(formatDateShort(row.create_order))}</div>
+      <div>Closing Date: ${escapeHtml(formatDateShort(row.closing_date))}</div>
+      <div>Actual Pickup: ${escapeHtml(formatDateShort(row.actual_pickup))}</div>
+      <div>Returning Start: ${escapeHtml(formatDateShort(row.returning_start_time))}</div>
+      <div>Delivered Time: ${escapeHtml(formatDateShort(row.delivered_time))}</div>
+    </div>
+    <div class="detail-section">
+      <p class="detail-label">Status Mentah Ekspedisi</p>
+      <div>${escapeHtml(row.status_mentah || '-')}</div>
+    </div>
+    ${undeliveredItems.length ? `
+      <div class="detail-section">
+        <p class="detail-label">Riwayat Gagal Kirim</p>
+        ${undeliveredItems.map(([label, dt, note]) => `
+          <div style="margin-bottom:6px;">
+            <strong>${label}${dt ? ` (${escapeHtml(dt)})` : ''}:</strong> ${escapeHtml(note || '-')}
+          </div>
+        `).join('')}
+      </div>
+    ` : ''}
+    ${photos.length ? `
+      <div class="detail-section">
+        <p class="detail-label">Foto Bukti Undelivered (${photos.length})</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:8px; margin-top:8px;">
+          ${photos.map((url, i) => `
+            <div>
+              <img
+                class="detail-photo"
+                style="margin-top:0; height:140px; object-fit:cover; cursor:zoom-in;"
+                src="${escapeHtml(url)}"
+                alt="Bukti ${i + 1}"
+                loading="lazy"
+                onclick="openFullImage('${escapeHtml(url)}')"
+              />
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    ` : ''}
+  `;
+
+  modal.classList.remove('hidden');
+}
+
+function closeModal() {
+  modal.classList.add('hidden');
+}
+
+document.getElementById('modal-close').addEventListener('click', closeModal);
+document.getElementById('modal-backdrop').addEventListener('click', closeModal);
+
+// =========================================================================
+// EVENTS
+// =========================================================================
+document.getElementById('status-tabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('.tab');
+  if (!btn) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  state.tab = btn.dataset.tab;
+  fetchOrders(true);
+});
+
+filterSumberEl.addEventListener('change', () => {
+  state.sumber = filterSumberEl.value;
+  fetchOrders(true);
+});
+
+filterCsEl.addEventListener('change', () => {
+  state.cs = filterCsEl.value;
+  fetchOrders(true);
+});
+
+filterDateEl.addEventListener('change', () => {
+  state.dateFrom = filterDateEl.value;
+  fetchOrders(true);
+});
+
+let searchTimer = null;
+searchInput.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    state.search = searchInput.value;
+    fetchOrders(true);
+  }, 350);
+});
+
+document.getElementById('btn-refresh').addEventListener('click', () => fetchOrders(true));
+document.getElementById('btn-load-more').addEventListener('click', () => fetchOrders(false));
+
+// Start
+initAuth();

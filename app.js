@@ -4,7 +4,7 @@
 // JANGAN pernah taruh sb_secret_ key di frontend!
 // =========================================================================
 const SUPABASE_URL = 'https://twyopgyttnkaerddpask.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ISI_DARI_DASHBOARD_KAMU';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_N2ZV48BD8v85zyA8V2cAMQ_3g-GUi-b';
 
 const PAGE_SIZE = 50;
 const DEFAULT_ATTENTION_DATE = '2026-11-20';

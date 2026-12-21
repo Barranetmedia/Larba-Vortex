@@ -1279,7 +1279,6 @@
       const { data, error } = await sb
         .from("tracking_orders")
         .select("*")
-        .order("tanggal_order", { ascending: false })
         .limit(5000);
 
       if (error) {

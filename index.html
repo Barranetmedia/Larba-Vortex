@@ -10,50 +10,46 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     /* ======================================================================
-       1. DESIGN TOKENS — NYAMAN DI MATA, KONTRAS JELAS, SURFACE TENANG
+       1. DESIGN TOKENS — QUIET EDITORIAL (TANPA CARD KOTAK / TANPA BAYANGAN)
        ====================================================================== */
     :root {
-      --bg-base: #F3F1FA;
-      --surface: rgba(255, 255, 255, 0.86);
-      --surface-solid: #FFFFFF;
-      --surface-subtle: rgba(23, 20, 43, 0.03);
+      --bg-base: #F6F5FB;
       --ink: #17142B;
-      --muted: #4E4968;
-      --faint: #6D6887;
-      --line: rgba(23, 20, 43, 0.10);
-      --line-strong: rgba(23, 20, 43, 0.22);
-      --accent: #6D3FD1;
-      --accent-soft: #9472EB;
-      --amber: #E58C2E;
-      --ok: #0D8C63;
-      --warn: #C26A06;
-      --danger: #C92E3B;
-      --drawer-bg: rgba(252, 251, 255, 0.98);
-      --glow-purple: 0.34;
-      --glow-purple-2: 0.28;
-      --glow-amber: 0.24;
+      --muted: #5F5B79;
+      --faint: #8C88A4;
+      --line: rgba(23, 20, 43, 0.12);
+      --line-strong: rgba(23, 20, 43, 0.24);
+      --accent: #7C4DDB;
+      --accent-soft: #9B7BEF;
+      --amber: #E8963E;
+      --amber-soft: #FDBA74;
+      --ok: #0F9F72;
+      --warn: #D97706;
+      --danger: #D63946;
+      --drawer-bg: rgba(249, 248, 253, 0.96);
+      --glow-purple: 0.28;
+      --glow-purple-2: 0.22;
+      --glow-amber: 0.20;
     }
 
     html.dark {
-      --bg-base: #0C0A18;
-      --surface: rgba(20, 17, 36, 0.84);
-      --surface-solid: #161229;
-      --surface-subtle: rgba(239, 236, 230, 0.04);
-      --ink: #F2EFF9;
-      --muted: #B6B1CE;
-      --faint: #8B85A8;
-      --line: rgba(242, 239, 249, 0.11);
-      --line-strong: rgba(242, 239, 249, 0.22);
-      --accent: #9E7FF5;
+      --bg-base: #0E0C1B;
+      --ink: #EFECE6;
+      --muted: #A6A1C2;
+      --faint: #6F6A8C;
+      --line: rgba(239, 236, 230, 0.12);
+      --line-strong: rgba(239, 236, 230, 0.24);
+      --accent: #A082F5;
       --accent-soft: #7C4DDB;
       --amber: #F5A54A;
+      --amber-soft: #FDBA74;
       --ok: #34D399;
       --warn: #FBBF24;
       --danger: #FB7185;
-      --drawer-bg: rgba(16, 13, 30, 0.98);
-      --glow-purple: 0.38;
-      --glow-purple-2: 0.30;
-      --glow-amber: 0.22;
+      --drawer-bg: rgba(16, 13, 32, 0.97);
+      --glow-purple: 0.34;
+      --glow-purple-2: 0.26;
+      --glow-amber: 0.20;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -64,7 +60,7 @@
       background: var(--bg-base);
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
-      transition: background 0.3s ease, color 0.3s ease;
+      transition: background 0.35s ease, color 0.35s ease;
     }
 
     button, input, select, textarea {
@@ -72,11 +68,12 @@
       color: inherit;
       background: transparent;
     }
+
     button { cursor: pointer; border: none; }
 
     /* ======================================================================
-       2. BACKGROUND PENDAR LIQUID 2 WARNA — BENAR-BENAR BERGERAK HALUS
-          Ungu dominan + soft warm amber/peach (10–14s cycle, jelas terlihat)
+       2. BACKGROUND PENDAR LIQUID 2 WARNA (UNGU DOMINAN + SOFT AMBER/PEACH)
+          Aktif bergerak halus (10–14 detik)
        ====================================================================== */
     .ambient-bg {
       position: fixed;
@@ -107,7 +104,7 @@
       height: 48vw;
       bottom: -14vw;
       right: -8vw;
-      background: radial-gradient(circle at 55% 45%, rgba(148, 114, 235, var(--glow-purple-2)), rgba(124, 77, 219, 0) 68%);
+      background: radial-gradient(circle at 55% 45%, rgba(155, 123, 239, var(--glow-purple-2)), rgba(124, 77, 219, 0) 68%);
       animation: morphB 13s ease-in-out infinite alternate;
     }
 
@@ -158,7 +155,7 @@
     }
 
     /* ======================================================================
-       3. SPLASH ANIMATION — larba. / vortex
+       3. SPLASH ANIMATION — larba. / vortex (SINKRON TEMA LIGHT/DARK)
        ====================================================================== */
     #lv-splash {
       --lv-bg: #E9E7FA;
@@ -258,14 +255,14 @@
     }
 
     /* ======================================================================
-       4. APP SHELL, TOPBAR & MENU ATAS (UNDERLINE SLIDE MURNI CSS)
+       4. APP SHELL & MENU ATAS (UNDERLINE SLIDE MURNI CSS)
        ====================================================================== */
     .app-shell {
       position: relative;
       z-index: 1;
       max-width: 1180px;
       margin: 0 auto;
-      padding: 0 24px 72px;
+      padding: 0 24px 80px;
     }
 
     .topbar {
@@ -273,7 +270,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 24px;
-      padding: 20px 0 16px;
+      padding: 24px 0 18px;
       border-bottom: 1px solid var(--line);
       flex-wrap: wrap;
     }
@@ -288,9 +285,9 @@
     }
     .brand-dot { color: var(--accent); }
     .brand-sub {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.24em;
       color: var(--muted);
       text-transform: lowercase;
     }
@@ -298,15 +295,16 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
       flex-wrap: wrap;
     }
 
+    /* Underline Animation — varian SLIDE */
     .wua {
       --wua-color: var(--accent);
       --wua-t: 2px;
       --wua-o: 4px;
-      --wua-d: 380ms;
+      --wua-d: 420ms;
       --wua-ease: cubic-bezier(0.65, 0, 0.35, 1);
       text-decoration: none;
       cursor: pointer;
@@ -316,7 +314,7 @@
       background-position: 100% 100%;
       padding-bottom: calc(var(--wua-o) + var(--wua-t));
       transition: background-size var(--wua-d) var(--wua-ease), color 0.2s ease;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 500;
       color: var(--muted);
       white-space: nowrap;
@@ -329,7 +327,7 @@
       background-position: 0 100%;
       outline: none;
     }
-    .wua[data-active="true"] { font-weight: 700; }
+    .wua[data-active="true"] { font-weight: 600; }
 
     .topbar-actions {
       display: flex;
@@ -341,7 +339,6 @@
 
     .text-btn {
       font-size: 13px;
-      font-weight: 500;
       color: var(--muted);
       padding: 4px 0;
       transition: color 0.2s;
@@ -349,19 +346,10 @@
     .text-btn:hover { color: var(--ink); }
 
     /* ======================================================================
-       5. CALM READING SURFACE (TEKS TIDAK TABRAKAN DENGAN BACKGROUND)
+       5. CONTROLS — GARIS BAWAH EDITORIAL (TANPA KOTAK TEBAL)
        ====================================================================== */
-    .surface-panel {
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px 24px;
-    }
-
     .section-head {
-      padding: 28px 0 18px;
+      padding: 36px 0 24px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -369,21 +357,23 @@
       flex-wrap: wrap;
     }
     .section-title {
-      font-size: 25px;
+      font-size: 26px;
       font-weight: 700;
       letter-spacing: -0.025em;
     }
     .section-desc {
-      margin-top: 4px;
-      font-size: 14px;
+      margin-top: 6px;
+      font-size: 13.5px;
       color: var(--muted);
     }
 
     .filter-bar {
       display: flex;
       align-items: flex-end;
-      gap: 16px;
+      gap: 20px;
       flex-wrap: wrap;
+      padding: 12px 0 22px;
+      border-bottom: 1px solid var(--line);
     }
 
     .field {
@@ -394,62 +384,59 @@
     }
     .field.grow { flex: 1 1 260px; }
     .field label {
-      font-size: 11.5px;
+      font-size: 10.5px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.14em;
       color: var(--faint);
       font-weight: 600;
     }
     .field input,
     .field select,
     .field textarea {
-      border: 1px solid var(--line-strong);
-      border-radius: 8px;
-      background: var(--surface-solid);
-      padding: 9px 12px;
-      font-size: 14px;
+      border: none;
+      border-bottom: 1px solid var(--line-strong);
+      padding: 8px 2px;
+      font-size: 13.5px;
       color: var(--ink);
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.2s;
       width: 100%;
     }
     .field input:focus,
     .field select:focus,
     .field textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+      border-bottom-color: var(--accent);
+    }
+    .field select option {
+      background: var(--bg-base);
+      color: var(--ink);
     }
 
     .btn-primary {
       background: var(--accent);
       color: #fff;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 10px 20px;
-      border-radius: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
       transition: opacity 0.2s, transform 0.15s;
     }
-    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:hover { opacity: 0.9; }
     .btn-primary:active { transform: scale(0.98); }
 
     .btn-ghost {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--accent);
-      padding: 4px 0;
+      padding: 6px 0;
       border-bottom: 1px solid transparent;
       transition: border-color 0.2s;
     }
     .btn-ghost:hover { border-bottom-color: var(--accent); }
 
     /* ======================================================================
-       6. TABLES & LISTS
+       6. TABLES & LISTS (HAIRLINE DIVIDER ONLY)
        ====================================================================== */
-    .table-panel {
-      margin-top: 16px;
-      padding: 6px 24px 12px;
-    }
-
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -457,48 +444,38 @@
     table.ed-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 14px;
+      font-size: 13.5px;
     }
     table.ed-table th {
       text-align: left;
-      font-size: 11.5px;
-      font-weight: 700;
+      font-size: 10.5px;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.13em;
       color: var(--faint);
-      padding: 14px 14px 12px 0;
-      border-bottom: 1px solid var(--line-strong);
+      padding: 14px 12px 10px 0;
+      border-bottom: 1px solid var(--line);
       white-space: nowrap;
     }
     table.ed-table td {
-      padding: 14px 14px 14px 0;
+      padding: 14px 12px 14px 0;
       border-bottom: 1px solid var(--line);
       vertical-align: top;
-      line-height: 1.45;
     }
     table.ed-table tbody tr {
       cursor: pointer;
       transition: background 0.15s ease;
     }
-    table.ed-table tbody tr:last-child td { border-bottom: none; }
     table.ed-table tbody tr:hover {
-      background: var(--surface-subtle);
+      background: color-mix(in srgb, var(--accent) 5%, transparent);
     }
 
-    .empty-state {
-      padding: 44px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+    .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
 
     .status-text {
-      display: inline-block;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
     .st-delivered { color: var(--ok); }
@@ -508,14 +485,14 @@
 
     .courier-tag {
       display: inline-block;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--muted);
-      border-left: 3px solid var(--accent);
+      border-left: 2px solid var(--accent);
       padding-left: 6px;
-      margin-top: 4px;
+      margin-top: 3px;
     }
     .courier-tag[data-c="JNE"] { border-left-color: #E11D48; }
     .courier-tag[data-c="J&T"] { border-left-color: #DC2626; }
@@ -525,57 +502,59 @@
     .sub-tabs {
       display: flex;
       gap: 24px;
-      margin: 18px 0 12px;
+      margin-bottom: 20px;
       border-bottom: 1px solid var(--line);
     }
 
     /* ======================================================================
-       7. KPI STRIP & INSIGHT AREA
+       7. KPI STRIP (OPEN TYPOGRAPHY, NO BOXES)
        ====================================================================== */
     .kpi-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
-    }
-    .kpi-item {
-      padding: 18px 20px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 28px;
+      padding: 28px 0 32px;
+      border-bottom: 1px solid var(--line);
     }
     .kpi-label {
-      font-size: 11.5px;
+      font-size: 10.5px;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.14em;
       color: var(--faint);
       font-weight: 600;
     }
     .kpi-value {
-      font-size: 30px;
-      font-weight: 800;
+      font-size: 32px;
+      font-weight: 700;
       letter-spacing: -0.03em;
       margin-top: 6px;
       font-variant-numeric: tabular-nums;
     }
     .kpi-sub {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
       margin-top: 4px;
     }
 
+    /* ======================================================================
+       8. INSIGHT AREA — OPEN EDITORIAL LAYOUT
+       ====================================================================== */
     .insight-grid {
       display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 16px;
-      margin-top: 16px;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 48px;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--line);
     }
     @media (max-width: 860px) {
-      .insight-grid { grid-template-columns: 1fr; }
+      .insight-grid { grid-template-columns: 1fr; gap: 36px; }
     }
 
     .subhead {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.14em;
       color: var(--faint);
       margin-bottom: 16px;
       display: flex;
@@ -588,15 +567,14 @@
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      font-size: 13.5px;
+      font-size: 13px;
       margin-bottom: 6px;
     }
     .reason-track {
-      height: 5px;
+      height: 2px;
       width: 100%;
       background: var(--line);
-      border-radius: 999px;
-      overflow: hidden;
+      position: relative;
     }
     .reason-fill {
       height: 100%;
@@ -607,13 +585,13 @@
     .map-node:hover { transform: scale(1.18); }
 
     /* ======================================================================
-       8. DRAWER — DETAIL & LOG CS + LIVE TRACKING SPX
+       9. DRAWER — DETAIL & LOG CS + LIVE TRACKING SPX
        ====================================================================== */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(14, 12, 27, 0.42);
+      background: rgba(14, 12, 27, 0.36);
       backdrop-filter: blur(4px);
       display: none;
       justify-content: flex-end;
@@ -625,11 +603,11 @@
       height: 100%;
       background: var(--drawer-bg);
       border-left: 1px solid var(--line);
-      padding: 26px 28px 60px;
+      padding: 28px 28px 60px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 24px;
     }
 
     .drawer-top {
@@ -637,7 +615,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding-bottom: 14px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--line);
     }
 
@@ -651,10 +629,10 @@
     }
 
     .spx-headline {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      line-height: 1.35;
+      line-height: 1.32;
       margin-top: 8px;
     }
 
@@ -666,8 +644,8 @@
       margin-bottom: 8px;
     }
     .spx-endpoints .ep-label {
-      font-size: 11px;
-      letter-spacing: 0.1em;
+      font-size: 10px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--faint);
       font-weight: 600;
@@ -678,15 +656,13 @@
       margin-top: 2px;
     }
     .spx-bar-track {
-      height: 4px;
+      height: 3px;
       width: 100%;
       background: var(--line);
-      border-radius: 999px;
       position: relative;
     }
     .spx-bar-fill {
       height: 100%;
-      border-radius: 999px;
       position: relative;
       background: linear-gradient(90deg, #7C4DDB, #F59E0B);
     }
@@ -702,11 +678,11 @@
       height: 10px;
       border-radius: 999px;
       background: #F59E0B;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.8);
     }
     .spx-bar-fill.is-retur .spx-bar-dot {
       background: #E11D48;
-      box-shadow: 0 0 10px rgba(225, 29, 72, 0.8);
+      box-shadow: 0 0 12px rgba(225, 29, 72, 0.8);
     }
 
     .tl-item {
@@ -731,6 +707,7 @@
       margin-left: -1.5px;
     }
 
+    /* Login Gate */
     .login-gate {
       position: relative;
       z-index: 1;
@@ -785,19 +762,17 @@
 
   <!-- Login View -->
   <section id="loginView" class="login-gate hidden">
-    <div class="surface-panel" style="padding: 40px 44px; max-width: 420px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px;">
-      <div class="brand" style="font-size: 36px;">
-        <span>larba<span class="brand-dot">.</span></span>
-        <span class="brand-sub" style="font-size: 13px;">vortex</span>
-      </div>
-      <p style="font-size: 14px; color: var(--muted); line-height: 1.55;">
-        Sistem pelacakan resi, tindak lanjut pesanan berisiko, dan analisis area pengiriman.
-      </p>
-      <button id="btnGoogleLogin" class="btn-primary" style="margin-top: 6px; padding: 11px 28px;">
-        Masuk dengan Google
-      </button>
-      <p id="loginError" style="font-size: 12.5px; color: var(--danger);"></p>
+    <div class="brand" style="font-size: 38px;">
+      <span>larba<span class="brand-dot">.</span></span>
+      <span class="brand-sub" style="font-size: 13px;">vortex</span>
     </div>
+    <p style="font-size: 14px; color: var(--muted); max-width: 340px;">
+      Sistem pelacakan resi, tindak lanjut pesanan berisiko, dan analisis area pengiriman.
+    </p>
+    <button id="btnGoogleLogin" class="btn-primary" style="margin-top: 8px; padding: 11px 26px;">
+      Masuk dengan Google
+    </button>
+    <p id="loginError" style="font-size: 12.5px; color: var(--danger);"></p>
   </section>
 
   <!-- Main App Shell -->
@@ -815,7 +790,7 @@
       </nav>
 
       <div class="topbar-actions">
-        <span id="userEmailLabel" style="font-size: 12.5px;"></span>
+        <span id="userEmailLabel" style="font-size: 12px;"></span>
         <button id="btnThemeToggle" class="text-btn">Dark</button>
         <button id="btnLogout" class="text-btn">Keluar</button>
       </div>
@@ -826,73 +801,69 @@
       <div class="section-head">
         <div>
           <h1 class="section-title">Lacak Resi</h1>
-          <p class="section-desc">Ketik nama, nomor resi, atau nomor HP untuk mulai mencari.</p>
+          <p class="section-desc">Ketik nama, nomor resi, atau nomor HP untuk langsung mencari tanpa perlu tekan tombol.</p>
         </div>
-        <span id="lacakCount" class="mono" style="color: var(--muted); font-weight: 600;">—</span>
+        <span id="lacakCount" class="mono" style="color: var(--muted);">—</span>
       </div>
 
-      <div class="surface-panel">
-        <div class="filter-bar">
-          <div class="field grow">
-            <label for="searchInput">Cari Nama / Resi / HP</label>
-            <input id="searchInput" type="text" placeholder="Ketik contoh: mul, SPXID, 0812..." autocomplete="off" />
-          </div>
-          <div class="field">
-            <label for="filterCs">CS</label>
-            <select id="filterCs"><option value="">Semua CS</option></select>
-          </div>
-          <div class="field">
-            <label for="filterStatus">Status</label>
-            <select id="filterStatus">
-              <option value="">Semua Status</option>
-              <option value="ongoing">Ongoing</option>
-              <option value="delivered">Delivered</option>
-              <option value="retur">Retur</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="filterEkspedisi">Ekspedisi</label>
-            <select id="filterEkspedisi">
-              <option value="">Semua Ekspedisi</option>
-              <option value="SPX Express">SPX Express</option>
-              <option value="JNE">JNE</option>
-              <option value="J&T">J&T</option>
-              <option value="SiCepat">SiCepat</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="sortBy">Urutkan</label>
-            <select id="sortBy">
-              <option value="newest">Terbaru &rarr; Lama</option>
-              <option value="oldest">Lama &rarr; Terbaru</option>
-              <option value="area">Area (A–Z)</option>
-              <option value="cs">Nama CS (A–Z)</option>
-              <option value="priority">Prioritas Masalah</option>
-              <option value="courier">Ekspedisi</option>
-              <option value="cod_desc">COD Tertinggi</option>
-              <option value="cod_asc">COD Terendah</option>
-            </select>
-          </div>
-          <button id="btnCariResi" class="btn-primary">Cari Resi</button>
+      <div class="filter-bar">
+        <div class="field grow">
+          <label for="searchInput">Cari Nama / Resi / HP</label>
+          <input id="searchInput" type="text" placeholder="Ketik contoh: mul, SPXID, 0812..." autocomplete="off" />
         </div>
+        <div class="field">
+          <label for="filterCs">CS</label>
+          <select id="filterCs"><option value="">Semua CS</option></select>
+        </div>
+        <div class="field">
+          <label for="filterStatus">Status</label>
+          <select id="filterStatus">
+            <option value="">Semua Status</option>
+            <option value="ongoing">Ongoing</option>
+            <option value="delivered">Delivered</option>
+            <option value="retur">Retur</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterEkspedisi">Ekspedisi</label>
+          <select id="filterEkspedisi">
+            <option value="">Semua Ekspedisi</option>
+            <option value="SPX Express">SPX Express</option>
+            <option value="JNE">JNE</option>
+            <option value="J&T">J&T</option>
+            <option value="SiCepat">SiCepat</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sortBy">Urutkan</label>
+          <select id="sortBy">
+            <option value="newest">Terbaru &rarr; Lama</option>
+            <option value="oldest">Lama &rarr; Terbaru</option>
+            <option value="area">Area (A–Z)</option>
+            <option value="cs">Nama CS (A–Z)</option>
+            <option value="priority">Prioritas Masalah</option>
+            <option value="courier">Ekspedisi</option>
+            <option value="cod_desc">COD Tertinggi</option>
+            <option value="cod_asc">COD Terendah</option>
+          </select>
+        </div>
+        <button id="btnCariResi" class="btn-primary">Cari Resi</button>
       </div>
 
-      <div class="surface-panel table-panel">
-        <div class="table-wrap">
-          <table class="ed-table">
-            <thead>
-              <tr>
-                <th>Resi &amp; Ekspedisi</th>
-                <th>Penerima &amp; Area</th>
-                <th>Produk &amp; COD</th>
-                <th>Status</th>
-                <th>CS</th>
-                <th>Tanggal</th>
-              </tr>
-            </thead>
-            <tbody id="lacakTableBody"></tbody>
-          </table>
-        </div>
+      <div class="table-wrap">
+        <table class="ed-table">
+          <thead>
+            <tr>
+              <th>Resi &amp; Ekspedisi</th>
+              <th>Penerima &amp; Area</th>
+              <th>Produk &amp; COD</th>
+              <th>Status</th>
+              <th>CS</th>
+              <th>Tanggal</th>
+            </tr>
+          </thead>
+          <tbody id="lacakTableBody"></tbody>
+        </table>
       </div>
     </main>
 
@@ -903,7 +874,7 @@
           <h1 class="section-title">Needs Your Attention</h1>
           <p class="section-desc">Kerjakan ini tiap hari ya guys ya — pantau paket berisiko &amp; lengkapi bukti retur.</p>
         </div>
-        <div class="field" style="min-width: 190px;">
+        <div class="field" style="min-width: 170px;">
           <label for="attCsFilter">Filter CS</label>
           <select id="attCsFilter"><option value="">Semua CS</option></select>
         </div>
@@ -914,25 +885,23 @@
         <button class="wua" data-att="retur">Retur <span id="attReturCount" class="mono">0</span></button>
       </div>
 
-      <div class="surface-panel table-panel">
-        <div class="table-wrap">
-          <table class="ed-table">
-            <thead>
-              <tr>
-                <th>Resi</th>
-                <th>Penerima &amp; Produk</th>
-                <th>CS</th>
-                <th>Status Tindak Lanjut</th>
-                <th style="text-align: right;">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="attTableBody"></tbody>
-          </table>
-        </div>
+      <div class="table-wrap">
+        <table class="ed-table">
+          <thead>
+            <tr>
+              <th>Resi</th>
+              <th>Penerima &amp; Produk</th>
+              <th>CS</th>
+              <th>Status Tindak Lanjut</th>
+              <th style="text-align: right;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="attTableBody"></tbody>
+        </table>
       </div>
     </main>
 
-    <!-- TAB 3: INSIGHT AREA -->
+    <!-- TAB 3: INSIGHT AREA (QUIET EDITORIAL) -->
     <main id="tab-insight" class="hidden">
       <div class="section-head">
         <div>
@@ -942,56 +911,54 @@
         <button id="btnResetInsight" class="btn-ghost">Reset Filter</button>
       </div>
 
-      <div class="surface-panel">
-        <div class="filter-bar">
-          <div class="field">
-            <label for="insProv">Provinsi</label>
-            <select id="insProv"><option value="">Semua Provinsi</option></select>
-          </div>
-          <div class="field">
-            <label for="insKab">Kabupaten / Kota</label>
-            <select id="insKab"><option value="">Semua Kab/Kota</option></select>
-          </div>
-          <div class="field">
-            <label for="insKec">Kecamatan</label>
-            <select id="insKec"><option value="">Semua Kecamatan</option></select>
-          </div>
-          <div class="field">
-            <label for="insFrom">Dari Tanggal</label>
-            <input id="insFrom" type="date" />
-          </div>
-          <div class="field">
-            <label for="insTo">Sampai Tanggal</label>
-            <input id="insTo" type="date" />
-          </div>
+      <div class="filter-bar">
+        <div class="field">
+          <label for="insProv">Provinsi</label>
+          <select id="insProv"><option value="">Semua Provinsi</option></select>
+        </div>
+        <div class="field">
+          <label for="insKab">Kabupaten / Kota</label>
+          <select id="insKab"><option value="">Semua Kab/Kota</option></select>
+        </div>
+        <div class="field">
+          <label for="insKec">Kecamatan</label>
+          <select id="insKec"><option value="">Semua Kecamatan</option></select>
+        </div>
+        <div class="field">
+          <label for="insFrom">Dari Tanggal</label>
+          <input id="insFrom" type="date" />
+        </div>
+        <div class="field">
+          <label for="insTo">Sampai Tanggal</label>
+          <input id="insTo" type="date" />
         </div>
       </div>
 
       <div class="kpi-strip">
-        <div class="surface-panel kpi-item">
+        <div>
           <div class="kpi-label">Total Pengiriman</div>
           <div id="insKpiTotal" class="kpi-value">0</div>
           <div class="kpi-sub">Sesuai filter aktif</div>
         </div>
-        <div class="surface-panel kpi-item">
+        <div>
           <div class="kpi-label">Terkirim</div>
           <div id="insKpiDeliv" class="kpi-value" style="color: var(--ok);">0</div>
           <div id="insKpiDelivPct" class="kpi-sub">0% rasio berhasil</div>
         </div>
-        <div class="surface-panel kpi-item">
+        <div>
           <div class="kpi-label">Jumlah Retur</div>
           <div id="insKpiRetur" class="kpi-value" style="color: var(--danger);">0</div>
           <div id="insKpiReturPct" class="kpi-sub">0% rasio retur</div>
         </div>
-        <div class="surface-panel kpi-item">
+        <div>
           <div class="kpi-label">Area Retur Tertinggi</div>
-          <div id="insKpiTopArea" class="kpi-value" style="font-size: 19px; line-height: 1.3; margin-top: 10px;">—</div>
+          <div id="insKpiTopArea" class="kpi-value" style="font-size: 20px; line-height: 1.3; margin-top: 10px;">—</div>
           <div id="insKpiTopAreaSub" class="kpi-sub">Belum ada data</div>
         </div>
       </div>
 
       <div class="insight-grid">
-        <div class="surface-panel">
+        <div>
           <div class="subhead">
             <span>Sebaran Provinsi</span>
             <span style="font-weight: 500; text-transform: none; letter-spacing: 0;">Klik titik untuk filter</span>
@@ -999,7 +966,7 @@
           <svg id="indoMapSvg" viewBox="0 0 680 230" width="100%" style="display: block; overflow: visible;"></svg>
         </div>
 
-        <div class="surface-panel">
+        <div>
           <div class="subhead">
             <span>Distribusi Alasan Retur</span>
             <span id="reasonTotalLabel" class="mono">0 retur</span>
@@ -1008,8 +975,8 @@
         </div>
       </div>
 
-      <div class="surface-panel table-panel">
-        <div class="subhead" style="padding-top: 14px; margin-bottom: 4px;">
+      <div style="padding-top: 32px;">
+        <div class="subhead">
           <span>Rincian Wilayah</span>
           <span id="areaTableMeta" style="font-weight: 500; text-transform: none; letter-spacing: 0;"></span>
         </div>
@@ -1036,9 +1003,9 @@
     <aside class="drawer" aria-label="Detail pesanan">
       <div class="drawer-top">
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <span id="drCourier" style="font-weight: 700; font-size: 13.5px; color: var(--accent);">SPX Express</span>
+          <span id="drCourier" style="font-weight: 700; font-size: 13px; color: var(--accent);">SPX Express</span>
           <span style="color: var(--faint);">&middot;</span>
-          <span id="drResi" class="mono" style="font-weight: 700;">—</span>
+          <span id="drResi" class="mono" style="font-weight: 600;">—</span>
           <button id="drCopyResi" class="btn-ghost" style="font-size: 12px; margin-left: 4px;">Salin</button>
         </div>
         <button id="drClose" class="text-btn" style="font-weight: 600;">Tutup</button>
@@ -1048,12 +1015,12 @@
         <div>
           <div id="drNama" style="font-size: 18px; font-weight: 700;">—</div>
           <div id="drNoPesanan" class="mono" style="color: var(--muted); margin-top: 3px;"></div>
-          <div id="drHp" style="font-size: 13.5px; color: var(--muted); margin-top: 4px;">—</div>
-          <div id="drAlamat" style="font-size: 13px; color: var(--faint); margin-top: 6px; line-height: 1.5;">—</div>
+          <div id="drHp" style="font-size: 13px; color: var(--muted); margin-top: 4px;">—</div>
+          <div id="drAlamat" style="font-size: 12.5px; color: var(--faint); margin-top: 6px; line-height: 1.5;">—</div>
         </div>
         <div style="text-align: right; flex-shrink: 0;">
-          <div id="drCs" style="font-size: 14px; font-weight: 700; color: var(--ink);">—</div>
-          <div id="drProduk" style="font-size: 12.5px; color: var(--muted); margin-top: 4px;"></div>
+          <div id="drCs" style="font-size: 13.5px; font-weight: 700; color: var(--ink);">—</div>
+          <div id="drProduk" style="font-size: 12px; color: var(--muted); margin-top: 4px;"></div>
           <div id="drHarga" class="mono" style="font-weight: 700; margin-top: 4px;"></div>
         </div>
       </div>
@@ -1062,8 +1029,8 @@
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <span id="spxStatusBadge" class="status-text st-ongoing">MEMUAT…</span>
           <div style="display: flex; gap: 14px; align-items: center;">
-            <button id="spxRefreshBtn" class="btn-ghost" style="font-size: 12.5px;">Muat ulang</button>
-            <a id="spxExternalLink" href="#" target="_blank" rel="noopener" style="font-size: 12.5px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px;">spx.co.id &nearr;</a>
+            <button id="spxRefreshBtn" class="btn-ghost" style="font-size: 12px;">Muat ulang</button>
+            <a id="spxExternalLink" href="#" target="_blank" rel="noopener" style="font-size: 12px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px;">spx.co.id &nearr;</a>
           </div>
         </div>
         <div id="spxLiveBox" style="margin-top: 10px;"></div>
@@ -1086,7 +1053,7 @@
           <div class="field">
             <label for="retFoto">Foto Bukti Chat (opsional saat edit)</label>
             <input id="retFoto" type="file" accept="image/*" />
-            <a id="retExistingLink" href="#" target="_blank" rel="noopener" class="hidden" style="font-size: 12.5px; color: var(--accent); margin-top: 6px; text-decoration: underline;">Lihat foto bukti saat ini &nearr;</a>
+            <a id="retExistingLink" href="#" target="_blank" rel="noopener" class="hidden" style="font-size: 12px; color: var(--accent); margin-top: 6px; text-decoration: underline;">Lihat foto bukti saat ini &nearr;</a>
           </div>
           <button id="btnSaveRetur" class="btn-primary" style="align-self: flex-start;">Simpan Data Retur</button>
         </div>
@@ -1374,14 +1341,14 @@
 
       if (!q) {
         $("lacakCount").textContent = "—";
-        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">Ketik nama, nomor resi, atau nomor HP untuk mulai mencari.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="padding: 36px 0; color: var(--muted);">Ketik nama, nomor resi, atau nomor HP untuk mulai mencari.</td></tr>`;
         return;
       }
 
       const list = getFilteredLacak();
       $("lacakCount").textContent = list.length.toLocaleString("id-ID") + " resi";
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">Tidak ada data resi yang cocok.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="padding: 36px 0; color: var(--muted);">Tidak ada data resi yang cocok.</td></tr>`;
         return;
       }
       tbody.innerHTML = list.slice(0, 250).map((o) => `
@@ -1392,14 +1359,14 @@
           </td>
           <td>
             <div style="font-weight: 600;">${esc(o.nama || "—")}</div>
-            <div style="font-size: 12.5px; color: var(--muted);">${esc([o.kecamatan, o.kota, o.provinsi].filter(Boolean).join(", ") || "—")}</div>
+            <div style="font-size: 12px; color: var(--muted);">${esc([o.kecamatan, o.kota, o.provinsi].filter(Boolean).join(", ") || "—")}</div>
           </td>
           <td>
-            <div style="font-size: 13.5px;">${esc(o.nama_barang || "—")}</div>
+            <div style="font-size: 13px;">${esc(o.nama_barang || "—")}</div>
             <div class="mono" style="color: var(--muted); margin-top: 2px;">${formatRupiah(o.harga)}</div>
           </td>
           <td><span class="status-text st-${esc(o.status_group)}">${esc(o.status || "—")}</span></td>
-          <td style="font-size: 13.5px;">${esc(o.cs || "—")}</td>
+          <td style="font-size: 13px;">${esc(o.cs || "—")}</td>
           <td class="mono" style="color: var(--muted);">${esc(String(getOrderDate(o)).slice(0, 10) || "—")}</td>
         </tr>
       `).join("");
@@ -1448,7 +1415,7 @@
       const list = activeAttTab === "risk" ? riskList : returList;
       const tbody = $("attTableBody");
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">Tidak ada pesanan di kategori ini.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" style="padding: 36px 0; color: var(--muted);">Tidak ada pesanan di kategori ini.</td></tr>`;
         return;
       }
 
@@ -1467,7 +1434,7 @@
             </td>
             <td>
               <div style="font-weight: 600;">${esc(o.nama || "—")}</div>
-              <div style="font-size: 12.5px; color: var(--muted);">${esc(o.nama_barang || "—")}</div>
+              <div style="font-size: 12px; color: var(--muted);">${esc(o.nama_barang || "—")}</div>
             </td>
             <td>${esc(o.cs || "—")}</td>
             <td>
@@ -1612,7 +1579,7 @@
           <td class="mono" style="color: var(--danger);">${r.retur}</td>
           <td class="mono" style="text-align: right;">${r.total ? ((r.retur / r.total) * 100).toFixed(1) : "0"}%</td>
         </tr>
-      `).join("") || `<tr><td colspan="5" class="empty-state">Belum ada data wilayah.</td></tr>`;
+      `).join("") || `<tr><td colspan="5" style="padding: 28px 0; color: var(--muted);">Belum ada data wilayah.</td></tr>`;
 
       const reasonMap = {};
       list.filter((o) => o.status_group === "retur" && o.alasan_retur).forEach((o) => {
@@ -1634,7 +1601,7 @@
               </div>
             `;
           }).join("")
-        : `<p style="font-size: 13.5px; color: var(--muted);">Belum ada alasan retur tercatat pada filter ini.</p>`;
+        : `<p style="font-size: 13px; color: var(--muted);">Belum ada alasan retur tercatat pada filter ini.</p>`;
 
       const provCount = {};
       allOrders.forEach((o) => {
@@ -1651,11 +1618,11 @@
         const active = prov === n.key;
         const r = stat.total ? Math.min(18, 6 + Math.sqrt(stat.total) * 1.4) : 4.5;
         const fill = active ? "#F59E0B" : stat.retur > 0 ? "#7C4DDB" : "var(--faint)";
-        const op = active ? 0.95 : stat.total ? 0.65 : 0.28;
+        const op = active ? 0.95 : stat.total ? 0.62 : 0.25;
         return `
           <g class="map-node" data-prov="${esc(n.key)}">
             <circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${fill}" fill-opacity="${op}" />
-            <text x="${n.x}" y="${n.y + r + 11}" text-anchor="middle" font-size="9.5" fill="var(--muted)">${esc(n.label)}</text>
+            <text x="${n.x}" y="${n.y + r + 11}" text-anchor="middle" font-size="9" fill="var(--muted)">${esc(n.label)}</text>
           </g>
         `;
       }).join("");
@@ -1729,13 +1696,13 @@
       }
       badge.textContent = "MEMUAT…";
       badge.className = "status-text st-ongoing";
-      box.innerHTML = `<p style="font-size: 13.5px; color: var(--muted);">Mengambil riwayat terbaru dari SPX...</p>`;
+      box.innerHTML = `<p style="font-size: 13px; color: var(--muted);">Mengambil riwayat terbaru dari SPX...</p>`;
 
       const { data, error } = await sb.functions.invoke("track-spx", { body: { resi } });
       if (error || !data || !data.success) {
         badge.textContent = "TIDAK TERSEDIA";
         badge.className = "status-text st-retur";
-        box.innerHTML = `<p style="font-size: 13.5px; color: var(--danger);">${esc((data && data.error) || (error && error.message) || "Gagal memuat tracking SPX.")}</p>`;
+        box.innerHTML = `<p style="font-size: 13px; color: var(--danger);">${esc((data && data.error) || (error && error.message) || "Gagal memuat tracking SPX.")}</p>`;
         return;
       }
       spxCache[resi] = data;
@@ -1761,7 +1728,7 @@
 
       $("spxLiveBox").innerHTML = `
         <div class="spx-headline">${esc(latest.deskripsi || data.statusUtama || "Dalam proses pengiriman")}</div>
-        ${updatedAt ? `<div style="font-size: 12.5px; color: var(--muted); margin-top: 6px;">Pembaruan terakhir: <strong>${esc(updatedAt)}</strong></div>` : ""}
+        ${updatedAt ? `<div style="font-size: 12px; color: var(--muted); margin-top: 6px;">Pembaruan terakhir: <strong>${esc(updatedAt)}</strong></div>` : ""}
 
         <div class="spx-progress-wrap">
           <div class="spx-endpoints">
@@ -1779,7 +1746,7 @@
               <span class="spx-bar-dot"></span>
             </div>
           </div>
-          <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 8px;">
+          <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 8px;">
             <span>${isRetur ? "Paket dikembalikan ke pengirim" : isDone ? "Pengiriman selesai" : "Paket dalam perjalanan"}</span>
             <span class="mono" style="font-weight: 700; color: ${isRetur ? "var(--danger)" : isDone ? "var(--ok)" : "var(--accent)"};">${pct}%</span>
           </div>
@@ -1796,8 +1763,8 @@
               <div class="tl-item ${i === 0 ? "latest" : ""}">
                 <div class="tl-dot"></div>
                 <div>
-                  <div style="font-size: 13.5px; ${i === 0 ? "font-weight: 600;" : ""}">${esc(r.deskripsi)}</div>
-                  <div style="font-size: 12px; color: ${i === 0 ? "var(--warn)" : "var(--faint)"}; margin-top: 3px;">${esc(t)}${r.lokasi ? " · " + esc(r.lokasi) : ""}</div>
+                  <div style="font-size: 13px; ${i === 0 ? "font-weight: 600;" : ""}">${esc(r.deskripsi)}</div>
+                  <div style="font-size: 11.5px; color: ${i === 0 ? "#D97706" : "var(--faint)"}; margin-top: 3px;">${esc(t)}${r.lokasi ? " · " + esc(r.lokasi) : ""}</div>
                 </div>
               </div>
             `;

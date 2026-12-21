@@ -1113,9 +1113,7 @@
        MAIN APPLICATION SCRIPT (SUPABASE)
        ====================================================================== -->
   <script>
-    // Ganti dengan kredensial project Supabase kamu
-    const SUPABASE_URL = "https://ISI_PROJECT_REF.supabase.co";
-    const SUPABASE_ANON_KEY = "ISI_PUBLISHABLE_OR_ANON_KEY";
+    const { SUPABASE_URL, SUPABASE_ANON_KEY } = window.LARBA_CONFIG || {};
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const RETURN_REASONS = [

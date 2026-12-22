@@ -739,7 +739,28 @@
       transition: opacity 0.25s ease;
     }
     .toast.show { opacity: 1; }
-  </style>
+  
+.lacak-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px;align-items:start}
+.lacak-side{position:sticky;top:20px}
+.lacak-side .filter-bar{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+.lacak-side .field{width:100%;min-width:0}
+.att-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.box{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.box h2{font-size:13px;margin:0;padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.box-body{max-height:70vh;overflow-y:auto}
+.item{padding:14px 18px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#lacakTableBody .item{padding-left:0;padding-right:0;cursor:pointer}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.row>*{min-width:0}
+.sub{font-size:12px;color:var(--muted);margin-top:3px}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;align-items:center}
+.drawer>*{flex-shrink:0;min-width:0}
+.drawer{overflow-x:hidden;overflow-wrap:anywhere;padding-top:0}
+.drawer-top{position:sticky;top:0;z-index:2;background:var(--drawer-bg);padding-top:20px}
+.drawer-receiver{flex-direction:column;gap:12px}
+.drawer-receiver>div{text-align:left!important;width:100%}
+@media(max-width:860px){.lacak-grid,.att-grid{grid-template-columns:minmax(0,1fr)}.lacak-side{position:static}}
+</style>
 </head>
 <body>
   <!-- Background Pendar Liquid 2 Warna (Aktif Bergerak Halus) -->
@@ -798,7 +819,7 @@
 
     <!-- TAB 1: LACAK RESI -->
     <main id="tab-lacak">
-      <div class="section-head">
+<div class="lacak-grid"><aside class="lacak-side"><div class="section-head">
         <div>
           <h1 class="section-title">Lacak Resi</h1>
           <p class="section-desc">Ketik nama, nomor resi, atau nomor HP untuk langsung mencari tanpa perlu tekan tombol.</p>
@@ -809,7 +830,7 @@
       <div class="filter-bar">
         <div class="field grow">
           <label for="searchInput">Cari Nama / Resi / HP</label>
-          <input id="searchInput" type="text" placeholder="Ketik contoh: mul, SPXID, 0812..." autocomplete="off" />
+          <textarea rows="3" id="searchInput" placeholder="Ketik contoh: mul, SPXID, 0812..." autocomplete="off" style="resize:vertical;min-height:76px;font-family:inherit"></textarea>
         </div>
         <div class="field">
           <label for="filterCs">CS</label>
@@ -841,7 +862,6 @@
             <option value="oldest">Lama &rarr; Terbaru</option>
             <option value="area">Area (A–Z)</option>
             <option value="cs">Nama CS (A–Z)</option>
-            <option value="priority">Prioritas Masalah</option>
             <option value="courier">Ekspedisi</option>
             <option value="cod_desc">COD Tertinggi</option>
             <option value="cod_asc">COD Terendah</option>
@@ -850,24 +870,11 @@
         <button id="btnCariResi" class="btn-primary">Cari Resi</button>
       </div>
 
-      <div class="table-wrap">
-        <table class="ed-table">
-          <thead>
-            <tr>
-              <th>Resi &amp; Ekspedisi</th>
-              <th>Penerima &amp; Area</th>
-              <th>Produk &amp; COD</th>
-              <th>Status</th>
-              <th>CS</th>
-              <th>Tanggal</th>
-            </tr>
-          </thead>
-          <tbody id="lacakTableBody"></tbody>
-        </table>
-      </div>
-    </main>
-
-    <!-- TAB 2: NEEDS YOUR ATTENTION -->
+      </aside>
+<section><div class="row" style="border-bottom:1px solid var(--line);padding-bottom:10px"><b>Daftar Resi</b></div>
+<div id="lacakTableBody"></div><button id="btnMore" class="btn-ghost hidden" style="margin-top:14px">Muat lebih banyak</button></section></div>
+</main>
+<!-- TAB 2: NEEDS YOUR ATTENTION -->
     <main id="tab-attention" class="hidden">
       <div class="section-head">
         <div>
@@ -880,28 +887,12 @@
         </div>
       </div>
 
-      <div class="sub-tabs">
-        <button class="wua" data-att="risk" data-active="true">Berisiko <span id="attRiskCount" class="mono">0</span></button>
-        <button class="wua" data-att="retur">Retur <span id="attReturCount" class="mono">0</span></button>
-      </div>
-
-      <div class="table-wrap">
-        <table class="ed-table">
-          <thead>
-            <tr>
-              <th>Resi</th>
-              <th>Penerima &amp; Produk</th>
-              <th>CS</th>
-              <th>Status Tindak Lanjut</th>
-              <th style="text-align: right;">Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="attTableBody"></tbody>
-        </table>
-      </div>
-    </main>
-
-    <!-- TAB 3: INSIGHT AREA (QUIET EDITORIAL) -->
+      <div class="att-grid">
+<section class="box"><h2>Berisiko <span id="attRiskCount" class="mono">0</span></h2><div id="riskBody" class="box-body"></div></section>
+<section class="box"><h2>Retur (belum diisi) <span id="attReturCount" class="mono">0</span></h2><div id="returBody" class="box-body"></div></section>
+</div>
+</main>
+<!-- TAB 3: INSIGHT AREA (QUIET EDITORIAL) -->
     <main id="tab-insight" class="hidden">
       <div class="section-head">
         <div>
@@ -963,7 +954,7 @@
             <span>Sebaran Provinsi</span>
             <span style="font-weight: 500; text-transform: none; letter-spacing: 0;">Klik titik untuk filter</span>
           </div>
-          <svg id="indoMapSvg" viewBox="0 0 680 230" width="100%" style="display: block; overflow: visible;"></svg>
+          <div class="sub">Makin pekat = persen retur makin tinggi. Peta: denyherianto, CC BY 4.0.</div><svg id="indoMapSvg" viewBox="0 0 680 230" width="100%" style="display: block; overflow: visible;"></svg>
         </div>
 
         <div>
@@ -1226,7 +1217,7 @@
         ["lacak", "attention", "insight"].forEach((t) => {
           $("tab-" + t).classList.toggle("hidden", t !== target);
         });
-        if (target === "insight") renderInsight();
+        if (target === "insight") loadInsight();
       });
     });
 
@@ -1273,200 +1264,131 @@
       $("attCsFilter").innerHTML = html;
     }
 
+    const PAGE = 1000;
+    let lacakRows = [], lacakTotal = 0, lacakSeq = 0, attRows = [], insightLoaded = false;
+    const prep = (o) => ({ ...o, ekspedisi: detectEkspedisi(o.resi, o.ekspedisi), status_group: statusGroup(o.status) });
+    const ONGOING = "status.ilike.*ongoing*,status.ilike.*on going*,status.ilike.*proses*";
+
+    async function fetchAll(build) {
+      let out = [];
+      for (let from = 0; ; ) {
+        const { data, error } = await build().order("resi").range(from, from + PAGE - 1);
+        if (error) { toast("Gagal memuat data: " + error.message); return null; }
+        if (!data.length) return out.map(prep);
+        out = out.concat(data); from += data.length;
+      }
+    }
+
     async function loadOrders() {
-      const { data, error } = await sb
-        .from("tracking_orders")
-        .select("*")
-        .order("create_order", { ascending: false })
-        .limit(5000);
-
-      if (error) {
-        toast("Gagal memuat data: " + error.message);
-        return;
-      }
-      allOrders = (data || []).map((o) => ({
-        ...o,
-        ekspedisi: detectEkspedisi(o.resi, o.ekspedisi),
-        status_group: statusGroup(o.status)
-      }));
-
+      const table = () => sb.from("tracking_orders").select("*");
+      const [risk, retur] = await Promise.all([
+        fetchAll(() => table().or(ONGOING).or("first_undelivered_date.not.is.null,first_undelivered_note.not.is.null")),
+        fetchAll(() => table().ilike("status", "%retur%").gte("create_order", "2026-12-01"))
+      ]);
+      attRows = (risk || []).concat(retur || []);
       if ($("filterCs").options.length <= 1) {
-        const set = [...new Set(allOrders.map((o) => (o.cs || "").trim()).filter(Boolean))].sort();
+        const set = [...new Set(attRows.map((o) => (o.cs || "").trim()).filter(Boolean))].sort();
         const html = `<option value="">Semua CS</option>` + set.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-        $("filterCs").innerHTML = html;
-        $("attCsFilter").innerHTML = html;
+        $("filterCs").innerHTML = html; $("attCsFilter").innerHTML = html;
       }
-
-      renderLacak();
       renderAttention();
-      initInsightFilters();
+    }
+
+    async function loadInsight() {
+      if (!insightLoaded) {
+        $("insKpiTotal").textContent = "Memuat…";
+        const rows = await fetchAll(() => sb.from("tracking_orders").select("resi,status,provinsi,kota,kecamatan,create_order,alasan_retur"));
+        if (!rows) return;
+        allOrders = rows; insightLoaded = true; initInsightFilters();
+      }
+      renderInsight();
     }
 
     /* TAB 1: LACAK RESI (KOSONG SEBELUM ADA KETIKAN) */
-    function getFilteredLacak() {
-      const q = $("searchInput").value.trim().toLowerCase();
-      const cs = $("filterCs").value;
-      const st = $("filterStatus").value;
-      const ex = $("filterEkspedisi").value;
-      const sort = $("sortBy").value;
-
-      let list = allOrders.filter((o) => {
-        if (cs && (o.cs || "").trim() !== cs) return false;
-        if (st && o.status_group !== st) return false;
-        if (ex && o.ekspedisi !== ex) return false;
-        if (q) {
-          const hay = [o.resi, o.nama, o.no_hp, o.no_pesanan, o.alamat_detail, o.kota, o.kecamatan, o.provinsi].join(" ").toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      const prioRank = (o) => ((o.first_undelivered_date || o.first_undelivered_note) && o.status_group === "ongoing" ? 0 : o.status_group === "retur" ? 1 : o.status_group === "ongoing" ? 2 : 3);
-      list.sort((a, b) => {
-        if (sort === "oldest") return String(getOrderDate(a)).localeCompare(String(getOrderDate(b)));
-        if (sort === "area") return String(a.provinsi || a.kota || "").localeCompare(String(b.provinsi || b.kota || ""));
-        if (sort === "cs") return String(a.cs || "").localeCompare(String(b.cs || ""));
-        if (sort === "courier") return String(a.ekspedisi || "").localeCompare(String(b.ekspedisi || ""));
-        if (sort === "priority") return prioRank(a) - prioRank(b);
-        if (sort === "cod_desc") return (Number(b.harga) || 0) - (Number(a.harga) || 0);
-        if (sort === "cod_asc") return (Number(a.harga) || 0) - (Number(b.harga) || 0);
-        return String(getOrderDate(b)).localeCompare(String(getOrderDate(a)));
-      });
-      return list;
+    function lacakQuery(q) {
+      const cs = $("filterCs").value, st = $("filterStatus").value, ex = $("filterEkspedisi").value;
+      let b = sb.from("tracking_orders").select("*", { count: "exact" });
+      const cols = q.length > 1 ? ["resi", "no_hp", "no_pesanan"] : ["resi", "nama", "no_hp", "no_pesanan", "alamat_detail", "kota", "kecamatan", "provinsi"];
+      b = b.or(q.flatMap((t) => cols.map((c) => `${c}.ilike."*${t}*"`)).join(","));
+      if (cs) b = b.eq("cs", cs);
+      if (st === "ongoing") b = b.or(ONGOING);
+      else if (st) b = b.ilike("status", st === "delivered" ? "%deliver%" : "%retur%");
+      if (ex) {
+        const pre = { "SPX Express": ["SPXID"], "JNE": ["14"], "J&T": ["J0", "33225"], "SiCepat": ["00177"] }[ex] || [];
+        b = b.or([`ekspedisi.eq."${ex}"`].concat(pre.map((p) => `and(ekspedisi.is.null,resi.ilike.${p}*)`)).join(","));
+      }
+      const [col, asc] = { newest: ["create_order", false], oldest: ["create_order", true], area: ["provinsi", true], cs: ["cs", true], courier: ["ekspedisi", true], cod_desc: ["harga", false], cod_asc: ["harga", true] }[$("sortBy").value];
+      return b.order(col, { ascending: asc }).order("resi");
     }
 
-    function renderLacak() {
-      const q = $("searchInput").value.trim();
-      const tbody = $("lacakTableBody");
-
-      if (!q) {
-        $("lacakCount").textContent = "—";
-        tbody.innerHTML = `<tr><td colspan="6" style="padding: 36px 0; color: var(--muted);">Ketik nama, nomor resi, atau nomor HP untuk mulai mencari.</td></tr>`;
-        return;
-      }
-
-      const list = getFilteredLacak();
-      $("lacakCount").textContent = list.length.toLocaleString("id-ID") + " resi";
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="padding: 36px 0; color: var(--muted);">Tidak ada data resi yang cocok.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = list.slice(0, 250).map((o) => `
-        <tr data-resi="${esc(o.resi)}">
-          <td>
-            <div class="mono" style="font-weight: 600;">${esc(o.resi)}</div>
-            <div class="courier-tag" data-c="${esc(o.ekspedisi)}">${esc(o.ekspedisi)}</div>
-          </td>
-          <td>
-            <div style="font-weight: 600;">${esc(o.nama || "—")}</div>
-            <div style="font-size: 12px; color: var(--muted);">${esc([o.kecamatan, o.kota, o.provinsi].filter(Boolean).join(", ") || "—")}</div>
-          </td>
-          <td>
-            <div style="font-size: 13px;">${esc(o.nama_barang || "—")}</div>
-            <div class="mono" style="color: var(--muted); margin-top: 2px;">${formatRupiah(o.harga)}</div>
-          </td>
-          <td><span class="status-text st-${esc(o.status_group)}">${esc(o.status || "—")}</span></td>
-          <td style="font-size: 13px;">${esc(o.cs || "—")}</td>
-          <td class="mono" style="color: var(--muted);">${esc(String(getOrderDate(o)).slice(0, 10) || "—")}</td>
-        </tr>
-      `).join("");
-
-      tbody.querySelectorAll("tr[data-resi]").forEach((tr) => {
-        tr.addEventListener("click", () => {
-          const ord = allOrders.find((x) => x.resi === tr.dataset.resi);
-          if (ord) openDrawer(ord);
-        });
-      });
+    async function renderLacak(more) {
+      more = more === true;
+      const q = $("searchInput").value.split("\n").map((t) => t.replace(/[,()"\\*%]/g, " ").trim()).filter(Boolean);
+      const body = $("lacakTableBody"), btn = $("btnMore"), seq = ++lacakSeq;
+      const note = (t) => `<p style="padding:28px 0;color:var(--muted)">${t}</p>`;
+      btn.classList.add("hidden");
+      if (!q.length) { lacakRows = []; $("lacakCount").textContent = "—"; body.innerHTML = note("Ketik nama, nomor resi, atau nomor HP, lalu tekan Cari Resi."); return; }
+      if (q.length > 50) { body.innerHTML = note("Maksimal 50 baris sekali cari."); return; }
+      if (!more) { lacakRows = []; body.innerHTML = note("Mencari…"); }
+      const { data, count, error } = await lacakQuery(q).range(lacakRows.length, lacakRows.length + 49);
+      if (seq !== lacakSeq) return;
+      if (error) { body.innerHTML = note("Gagal mencari: " + esc(error.message)); return; }
+      lacakRows = lacakRows.concat(data.map(prep)); lacakTotal = count;
+      $("lacakCount").textContent = lacakTotal.toLocaleString("id-ID") + " resi";
+      body.innerHTML = lacakRows.map((o) => `
+        <div class="item" data-resi="${esc(o.resi)}">
+          <div class="row"><div><b class="mono">${esc(o.resi)}</b> <span class="courier-tag" data-c="${esc(o.ekspedisi)}">${esc(o.ekspedisi)}</span></div><span class="status-text st-${o.status_group}">${esc(o.status || "—")}</span></div>
+          <div class="row" style="margin-top:6px"><b>${esc(o.nama || "—")}</b><span class="mono">${formatRupiah(o.harga)}</span></div>
+          <div class="sub">${esc([o.kecamatan, o.kota, o.provinsi].filter(Boolean).join(", ") || "—")}</div>
+          <div class="sub">${esc(o.nama_barang || "—")}</div>
+          <div class="sub">${esc(o.cs || "—")} · ${esc(String(getOrderDate(o)).slice(0, 10) || "—")}</div>
+        </div>`).join("") || note("Tidak ada data resi yang cocok.");
+      btn.classList.toggle("hidden", lacakRows.length >= lacakTotal);
+      body.querySelectorAll("[data-resi]").forEach((el) => el.addEventListener("click", () => {
+        const ord = lacakRows.find((x) => x.resi === el.dataset.resi);
+        if (ord) openDrawer(ord);
+      }));
     }
 
-    $("searchInput").addEventListener("input", () => {
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(renderLacak, 300);
+    $("btnMore").addEventListener("click", () => renderLacak(true));
+    ["searchInput", "filterCs", "filterStatus", "filterEkspedisi", "sortBy"].forEach((id) => {
+      $(id).addEventListener(id === "searchInput" ? "input" : "change", () => $("btnMore").classList.add("hidden"));
     });
-    ["filterCs", "filterStatus", "filterEkspedisi", "sortBy"].forEach((id) => {
-      $(id).addEventListener("change", renderLacak);
-    });
-    $("btnCariResi").addEventListener("click", renderLacak);
+    $("btnCariResi").addEventListener("click", () => renderLacak());
 
     /* TAB 2: NEEDS YOUR ATTENTION */
-    document.querySelectorAll("[data-att]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeAttTab = btn.dataset.att;
-        document.querySelectorAll("[data-att]").forEach((b) => b.dataset.active = b === btn ? "true" : "false");
-        renderAttention();
-      });
-    });
     $("attCsFilter").addEventListener("change", renderAttention);
 
     function renderAttention() {
       const cs = $("attCsFilter").value;
-      const riskList = allOrders.filter((o) => {
-        if (cs && (o.cs || "").trim() !== cs) return false;
-        return o.status_group === "ongoing" && (Boolean(o.first_undelivered_date) || Boolean(o.first_undelivered_note));
-      });
-      const returList = allOrders.filter((o) => {
-        if (cs && (o.cs || "").trim() !== cs) return false;
-        return o.status_group === "retur";
-      });
-
-      $("attRiskCount").textContent = riskList.length;
-      $("attReturCount").textContent = returList.length;
-
-      const list = activeAttTab === "risk" ? riskList : returList;
-      const tbody = $("attTableBody");
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="5" style="padding: 36px 0; color: var(--muted);">Tidak ada pesanan di kategori ini.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = list.map((o) => {
-        const doneFu = Boolean(o.sudah_fu);
-        const doneRetur = Boolean(o.alasan_retur && o.catatan_retur);
-        const waText = activeAttTab === "risk"
+      const mine = attRows.filter((o) => !cs || (o.cs || "").trim() === cs);
+      const risk = mine.filter((o) => o.status_group === "ongoing" && (o.first_undelivered_date || o.first_undelivered_note));
+      const retur = mine.filter((o) => o.status_group === "retur" && !(o.alasan_retur && o.catatan_retur));
+      const card = (o, isRisk) => {
+        const waText = isRisk
           ? `${o.nama_barang || "Paket"} dengan resi ${o.resi} belum sukses diterima 🥹\n\nApakah kakak sudah bertemu atau dihubungi kurir ${o.ekspedisi} kak?`
           : `Halo kak ${o.nama || ""}, paket ${o.nama_barang || ""} (${o.resi}) tercatat retur. Boleh dibantu konfirmasi kenapa paketnya tidak diterima kak?`;
-
-        return `
-          <tr>
-            <td>
-              <div class="mono" style="font-weight: 600;">${esc(o.resi)}</div>
-              <div class="courier-tag" data-c="${esc(o.ekspedisi)}">${esc(o.ekspedisi)}</div>
-            </td>
-            <td>
-              <div style="font-weight: 600;">${esc(o.nama || "—")}</div>
-              <div style="font-size: 12px; color: var(--muted);">${esc(o.nama_barang || "—")}</div>
-            </td>
-            <td>${esc(o.cs || "—")}</td>
-            <td>
-              ${activeAttTab === "risk"
-                ? (doneFu
-                    ? `<span class="status-text st-delivered">&checkmark; ${esc(formatFuStamp(o.sudah_fu))}</span>`
-                    : `<span class="status-text st-ongoing">Belum FU</span>`)
-                : (doneRetur
-                    ? `<span class="status-text st-delivered">&checkmark; ${esc(o.alasan_retur)}</span>`
-                    : `<span class="status-text st-retur">Belum Lengkap</span>`)
-              }
-            </td>
-            <td style="text-align: right; white-space: nowrap;">
-              <div style="display: inline-flex; gap: 14px; align-items: center;">
-                <a href="${esc(waLink(o.no_hp, waText))}" target="_blank" rel="noopener" class="btn-ghost" onclick="event.stopPropagation()">WA &nearr;</a>
-                ${activeAttTab === "risk"
-                  ? (doneFu
-                      ? `<button class="btn-ghost" style="color: var(--danger);" data-undo-fu="${esc(o.resi)}">Batal FU</button>`
-                      : `<button class="btn-ghost" data-mark-fu="${esc(o.resi)}">Tandai Sudah FU</button>`)
-                  : `<button class="btn-ghost" data-open-retur="${esc(o.resi)}">${doneRetur ? "Edit Retur" : "Lengkapi Retur"}</button>`
-                }
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join("");
-
-      tbody.querySelectorAll("[data-mark-fu]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); updateFu(b.dataset.markFu, true); }));
-      tbody.querySelectorAll("[data-undo-fu]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); updateFu(b.dataset.undoFu, false); }));
-      tbody.querySelectorAll("[data-open-retur]").forEach((b) => b.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const ord = allOrders.find((x) => x.resi === b.dataset.openRetur);
+        const act = !isRisk ? `<button class="btn-ghost" data-open-retur="${esc(o.resi)}">Lengkapi Retur</button>`
+          : o.sudah_fu ? `<button class="btn-ghost" style="color:var(--danger)" data-undo-fu="${esc(o.resi)}">Batal FU</button>`
+          : `<button class="btn-ghost" data-mark-fu="${esc(o.resi)}">Tandai Sudah FU</button>`;
+        return `<div class="item">
+          <div class="row"><b class="mono">${esc(o.resi)}</b><span class="sub">${esc(o.cs || "—")}</span></div>
+          <div style="font-weight:600;margin-top:6px">${esc(o.nama || "—")}</div>
+          <div class="sub">${esc(o.nama_barang || "—")}</div>
+          ${isRisk && o.sudah_fu ? `<div class="sub status-text st-delivered">✓ ${esc(formatFuStamp(o.sudah_fu))}</div>` : ""}
+          <div class="acts"><a href="${esc(waLink(o.no_hp, waText))}" target="_blank" rel="noopener" class="btn-ghost">WA ↗</a>${act}</div>
+        </div>`;
+      };
+      const empty = `<div class="item sub">Tidak ada pesanan.</div>`;
+      $("attRiskCount").textContent = risk.length;
+      $("attReturCount").textContent = retur.length;
+      $("riskBody").innerHTML = risk.map((o) => card(o, true)).join("") || empty;
+      $("returBody").innerHTML = retur.map((o) => card(o, false)).join("") || empty;
+      const tab = $("tab-attention");
+      tab.querySelectorAll("[data-mark-fu]").forEach((b) => b.addEventListener("click", () => updateFu(b.dataset.markFu, true)));
+      tab.querySelectorAll("[data-undo-fu]").forEach((b) => b.addEventListener("click", () => updateFu(b.dataset.undoFu, false)));
+      tab.querySelectorAll("[data-open-retur]").forEach((b) => b.addEventListener("click", () => {
+        const ord = attRows.find((x) => x.resi === b.dataset.openRetur);
         if (ord) openDrawer(ord, true);
       }));
     }
@@ -1476,7 +1398,7 @@
       const byVal = isMark ? ($("userEmailLabel").textContent || null) : null;
       const { error } = await sb.from("tracking_orders").update({ sudah_fu: val, sudah_fu_by: byVal }).eq("resi", resi);
       if (error) { toast("Gagal update FU: " + error.message); return; }
-      const ord = allOrders.find((x) => x.resi === resi);
+      const ord = attRows.find((x) => x.resi === resi);
       if (ord) { ord.sudah_fu = val; ord.sudah_fu_by = byVal; }
       toast(isMark ? "Ditandai sudah FU" : "Status FU dibatalkan");
       renderAttention();
@@ -1612,28 +1534,42 @@
         if (o.status_group === "retur") provCount[p].retur++;
       });
 
-      const svg = $("indoMapSvg");
-      svg.innerHTML = PROV_NODES.map((n) => {
-        const stat = provCount[n.key] || { total: 0, retur: 0 };
-        const active = prov === n.key;
-        const r = stat.total ? Math.min(18, 6 + Math.sqrt(stat.total) * 1.4) : 4.5;
-        const fill = active ? "#F59E0B" : stat.retur > 0 ? "#7C4DDB" : "var(--faint)";
-        const op = active ? 0.95 : stat.total ? 0.62 : 0.25;
-        return `
-          <g class="map-node" data-prov="${esc(n.key)}">
-            <circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${fill}" fill-opacity="${op}" />
-            <text x="${n.x}" y="${n.y + r + 11}" text-anchor="middle" font-size="9" fill="var(--muted)">${esc(n.label)}</text>
-          </g>
-        `;
-      }).join("");
+      drawMap(provCount, prov);
+    }
 
-      svg.querySelectorAll("[data-prov]").forEach((g) => {
-        g.addEventListener("click", () => {
-          $("insProv").value = $("insProv").value === g.dataset.prov ? "" : g.dataset.prov;
-          updateKabOptions();
-          renderInsight();
-        });
+    let geo = null;
+    const provKey = (v) => {
+      const k = String(v || "").toUpperCase().replace(/PROVINSI|DAERAH ISTIMEWA|DAERAH KHUSUS( IBUKOTA)?|\bDKI\b|\bD\.?I\.?\b/g, "").replace(/[^A-Z]/g, "");
+      return { NTB: "NUSATENGGARABARAT", NTT: "NUSATENGGARATIMUR", JOGJA: "YOGYAKARTA", JOGJAKARTA: "YOGYAKARTA", KEPRI: "KEPULAUANRIAU", BABEL: "KEPULAUANBANGKABELITUNG", BANGKABELITUNG: "KEPULAUANBANGKABELITUNG", JABAR: "JAWABARAT", JATENG: "JAWATENGAH", JATIM: "JAWATIMUR", NANGGROEACEHDARUSSALAM: "ACEH" }[k] || k;
+    };
+
+    async function drawMap(provCount, prov) {
+      const svg = $("indoMapSvg");
+      if (!geo) {
+        try { geo = await (await fetch("indonesia.geojson")).json(); }
+        catch (e) { svg.innerHTML = `<text x="10" y="20" fill="var(--muted)">File indonesia.geojson belum ditemukan.</text>`; return; }
+      }
+      const stats = {};
+      Object.entries(provCount).forEach(([name, v]) => {
+        const t = stats[provKey(name)] || (stats[provKey(name)] = { name, total: 0, retur: 0 });
+        t.total += v.total; t.retur += v.retur;
       });
+      const max = Math.max(0.01, ...Object.values(stats).map((t) => t.retur / t.total));
+      const pt = ([lon, lat]) => ((lon - 95) * 14.7).toFixed(1) + "," + ((6.3 - lat) * 14.7).toFixed(1);
+      svg.setAttribute("viewBox", "0 0 680 260");
+      svg.innerHTML = geo.features.map((f) => {
+        const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+        const d = polys.map((p) => p.map((r) => "M" + r.map(pt).join("L") + "Z").join("")).join("");
+        const name = f.properties.PROVINSI, t = stats[provKey(name)];
+        const rate = t ? t.retur / t.total : 0, active = t && t.name === prov;
+        return `<path d="${d}" data-prov="${esc(t ? t.name : "")}" fill="${active ? "#F59E0B" : t ? "#E11D48" : "var(--faint)"}" fill-opacity="${active ? 0.9 : t ? 0.12 + 0.78 * rate / max : 0.15}" stroke="var(--muted)" stroke-width="0.5" style="cursor:pointer"><title>${esc(name)}: ${t ? `${t.retur} retur dari ${t.total} paket (${(rate * 100).toFixed(1)}%)` : "belum ada data"}</title></path>`;
+      }).join("");
+      svg.querySelectorAll("[data-prov]").forEach((g) => g.addEventListener("click", () => {
+        if (!g.dataset.prov) return;
+        $("insProv").value = $("insProv").value === g.dataset.prov ? "" : g.dataset.prov;
+        updateKabOptions();
+        renderInsight();
+      }));
     }
 
     /* DRAWER & LIVE TRACKING SPX */
@@ -1807,6 +1743,7 @@
       if (error) { toast("Gagal menyimpan: " + error.message); return; }
 
       Object.assign(activeDrawerOrder, payload);
+      insightLoaded = false;
       toast("Data retur berhasil disimpan");
       renderAttention();
       $("drawerBackdrop").classList.remove("open");

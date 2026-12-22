@@ -760,6 +760,48 @@
 .drawer-receiver{flex-direction:column;gap:12px}
 .drawer-receiver>div{text-align:left!important;width:100%}
 @media(max-width:860px){.lacak-grid,.att-grid{grid-template-columns:minmax(0,1fr)}.lacak-side{position:static}}
+
+.app-shell{max-width:1440px!important;width:100%}
+.lacak-grid{grid-template-columns:320px minmax(0,1fr);gap:32px}
+.lacak-side .filter-bar{gap:10px;border:0;padding:0;margin:0}
+.lacak-side .section-head{margin-bottom:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.list-head{display:flex;justify-content:space-between;align-items:center;padding:14px 0;min-height:56px;border-bottom:1px solid var(--line)}
+.icon-btn{position:relative;display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:none;color:inherit;cursor:pointer}
+.icon-btn select{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pill{border:1px solid var(--line);border-radius:999px;background:none;color:inherit;font:inherit;font-size:12px;padding:4px 11px;cursor:pointer;text-decoration:none}
+#lacakTableBody .item{padding:11px 0}
+#lacakTableBody .acts{gap:7px;margin-top:8px}
+.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.courier-tag[data-c="SPX Express"]{color:#EE4D2D!important;border-color:#EE4D2D!important}
+.courier-tag[data-c="JNE"]{color:#2563EB!important;border-color:#2563EB!important}
+.courier-tag[data-c="J&T"]{color:#FF1F2D!important;border-color:#FF1F2D!important}
+.courier-tag[data-c="SiCepat"]{color:#B5121B!important;border-color:#B5121B!important}
+.date-wrap{position:relative}
+.date-wrap>.pill{width:100%;text-align:left;border-radius:10px;padding:8px 12px}
+.cal{position:absolute;z-index:20;left:0;right:0;background:var(--drawer-bg);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:12px}
+.cal button{border:0;background:none;color:inherit;padding:6px 0;border-radius:6px;cursor:pointer}
+.cal button.in{background:rgba(124,77,219,.18)}
+.cal button.end{background:var(--accent);color:#fff}
+.cal .full{grid-column:span 5;align-self:center}
+#btnThemeToggle svg{transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+#btnThemeToggle circle,#btnThemeToggle .rays{transition:all .55s ease}
+#btnThemeToggle .rays{transform-origin:12px 12px}
+#btnThemeToggle[data-dark="true"] svg{transform:rotate(320deg)}
+#btnThemeToggle[data-dark="true"] .rays{opacity:0;transform:scale(.3)}
+#btnThemeToggle[data-dark="true"] .core{r:9px}
+#btnThemeToggle[data-dark="true"] .bite{cx:17px;cy:7px}
+.thumb{max-width:140px;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;display:block}
+.thumb.big{max-width:100%;cursor:zoom-out}
+@media(max-width:860px){
+.lacak-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+.topbar{display:flex!important;flex-wrap:wrap;gap:8px!important;align-items:center;justify-content:space-between}
+.topbar-actions{margin-left:auto}
+#userEmailLabel{display:none}
+.nav-links{order:3;width:100%;display:flex;flex-wrap:nowrap!important;gap:18px!important;overflow-x:auto;white-space:nowrap;font-size:13px}
+.lacak-side .section-desc{display:none}
+.liquid-blob{opacity:.42!important;filter:blur(48px)!important}
+}
 </style>
 </head>
 <body>
@@ -812,7 +854,7 @@
 
       <div class="topbar-actions">
         <span id="userEmailLabel" style="font-size: 12px;"></span>
-        <button id="btnThemeToggle" class="text-btn">Dark</button>
+        <button id="btnThemeToggle" class="icon-btn" aria-label="Ganti tema terang atau gelap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><mask id="bm"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="28" cy="-4" r="8" fill="#000"/></mask><circle class="core" cx="12" cy="12" r="5" fill="currentColor" stroke="none" mask="url(#bm)"/><path class="rays" d="M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></button>
         <button id="btnLogout" class="text-btn">Keluar</button>
       </div>
     </header>
@@ -855,9 +897,12 @@
             <option value="SiCepat">SiCepat</option>
           </select>
         </div>
-        <div class="field">
-          <label for="sortBy">Urutkan</label>
-          <select id="sortBy">
+        <div class="field date-wrap"><label>Rentang tanggal</label><button type="button" id="btnDate" class="pill">Semua tanggal 📅</button><div id="cal" class="cal hidden"></div></div>
+        <div class="btns"><button id="btnCariResi" class="btn-primary">Cari Resi</button><button id="btnOngoing" class="pill">Semua ongoing</button><button id="btnClear" class="pill">Bersihkan</button></div>
+      </div>
+
+      </aside>
+<section><div class="list-head"><b>Daftar Resi</b><span class="icon-btn" title="Urutkan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><select id="sortBy">
             <option value="newest">Terbaru &rarr; Lama</option>
             <option value="oldest">Lama &rarr; Terbaru</option>
             <option value="area">Area (A–Z)</option>
@@ -865,13 +910,7 @@
             <option value="courier">Ekspedisi</option>
             <option value="cod_desc">COD Tertinggi</option>
             <option value="cod_asc">COD Terendah</option>
-          </select>
-        </div>
-        <button id="btnCariResi" class="btn-primary">Cari Resi</button>
-      </div>
-
-      </aside>
-<section><div class="row" style="border-bottom:1px solid var(--line);padding-bottom:10px"><b>Daftar Resi</b></div>
+          </select></span></div>
 <div id="lacakTableBody"></div><button id="btnMore" class="btn-ghost hidden" style="margin-top:14px">Muat lebih banyak</button></section></div>
 </main>
 <!-- TAB 2: NEEDS YOUR ATTENTION -->
@@ -1030,9 +1069,10 @@
       <div id="returFormSection" class="hidden" style="border-top: 1px solid var(--line); padding-top: 20px;">
         <div class="subhead">
           <span>Data Bukti Retur</span>
-          <span id="returModeBadge" style="color: var(--accent);"></span>
+          <span><span id="returModeBadge" style="color: var(--accent);"></span> <button type="button" id="btnEditRetur" class="icon-btn hidden" aria-label="Edit data retur">✏️</button></span>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div id="returView" class="hidden"></div>
+        <div id="returForm" style="display: flex; flex-direction: column; gap: 14px;">
           <div class="field">
             <label for="retAlasan">Alasan Retur</label>
             <select id="retAlasan"></select>
@@ -1047,6 +1087,7 @@
             <a id="retExistingLink" href="#" target="_blank" rel="noopener" class="hidden" style="font-size: 12px; color: var(--accent); margin-top: 6px; text-decoration: underline;">Lihat foto bukti saat ini &nearr;</a>
           </div>
           <button id="btnSaveRetur" class="btn-primary" style="align-self: flex-start;">Simpan Data Retur</button>
+          <button type="button" id="btnCancelRetur" class="pill hidden" style="align-self:flex-start">Batal</button>
         </div>
       </div>
     </aside>
@@ -1199,14 +1240,14 @@
       const saved = localStorage.getItem("larba-theme") || "light";
       document.documentElement.classList.toggle("dark", saved === "dark");
       document.documentElement.classList.toggle("light", saved !== "dark");
-      $("btnThemeToggle").textContent = saved === "dark" ? "Light" : "Dark";
+      $("btnThemeToggle").dataset.dark = saved === "dark";
     }
     $("btnThemeToggle").addEventListener("click", () => {
       const isDark = !document.documentElement.classList.contains("dark");
       document.documentElement.classList.toggle("dark", isDark);
       document.documentElement.classList.toggle("light", !isDark);
       localStorage.setItem("larba-theme", isDark ? "dark" : "light");
-      $("btnThemeToggle").textContent = isDark ? "Light" : "Dark";
+      $("btnThemeToggle").dataset.dark = isDark;
     });
 
     /* Top Nav Tabs */
@@ -1309,7 +1350,8 @@
       const cs = $("filterCs").value, st = $("filterStatus").value, ex = $("filterEkspedisi").value;
       let b = sb.from("tracking_orders").select("*", { count: "exact" });
       const cols = q.length > 1 ? ["resi", "no_hp", "no_pesanan"] : ["resi", "nama", "no_hp", "no_pesanan", "alamat_detail", "kota", "kecamatan", "provinsi"];
-      b = b.or(q.flatMap((t) => cols.map((c) => `${c}.ilike."*${t}*"`)).join(","));
+      if (dFrom) b = b.gte("create_order", dFrom).lte("create_order", (dTo || dFrom) + "T23:59:59");
+      if (q.length) b = b.or(q.flatMap((t) => cols.map((c) => `${c}.ilike."*${t}*"`)).join(","));
       if (cs) b = b.eq("cs", cs);
       if (st === "ongoing") b = b.or(ONGOING);
       else if (st) b = b.ilike("status", st === "delivered" ? "%deliver%" : "%retur%");
@@ -1327,7 +1369,7 @@
       const body = $("lacakTableBody"), btn = $("btnMore"), seq = ++lacakSeq;
       const note = (t) => `<p style="padding:28px 0;color:var(--muted)">${t}</p>`;
       btn.classList.add("hidden");
-      if (!q.length) { lacakRows = []; $("lacakCount").textContent = "—"; body.innerHTML = note("Ketik nama, nomor resi, atau nomor HP, lalu tekan Cari Resi."); return; }
+      if (!q.length && !dFrom && !["filterCs","filterStatus","filterEkspedisi"].some((id) => $(id).value)) { lacakRows = []; $("lacakCount").textContent = "—"; body.innerHTML = note("Isi pencarian atau pilih filter, lalu tekan Cari Resi."); return; }
       if (q.length > 50) { body.innerHTML = note("Maksimal 50 baris sekali cari."); return; }
       if (!more) { lacakRows = []; body.innerHTML = note("Mencari…"); }
       const { data, count, error } = await lacakQuery(q).range(lacakRows.length, lacakRows.length + 49);
@@ -1335,19 +1377,22 @@
       if (error) { body.innerHTML = note("Gagal mencari: " + esc(error.message)); return; }
       lacakRows = lacakRows.concat(data.map(prep)); lacakTotal = count;
       $("lacakCount").textContent = lacakTotal.toLocaleString("id-ID") + " resi";
-      body.innerHTML = lacakRows.map((o) => `
-        <div class="item" data-resi="${esc(o.resi)}">
-          <div class="row"><div><b class="mono">${esc(o.resi)}</b> <span class="courier-tag" data-c="${esc(o.ekspedisi)}">${esc(o.ekspedisi)}</span></div><span class="status-text st-${o.status_group}">${esc(o.status || "—")}</span></div>
-          <div class="row" style="margin-top:6px"><b>${esc(o.nama || "—")}</b><span class="mono">${formatRupiah(o.harga)}</span></div>
-          <div class="sub">${esc([o.kecamatan, o.kota, o.provinsi].filter(Boolean).join(", ") || "—")}</div>
-          <div class="sub">${esc(o.nama_barang || "—")}</div>
-          <div class="sub">${esc(o.cs || "—")} · ${esc(String(getOrderDate(o)).slice(0, 10) || "—")}</div>
+      body.innerHTML = lacakRows.map((o, i) => `
+        <div class="item" data-i="${i}">
+          <div class="row"><div><b class="mono">${esc(o.resi)}</b> <span class="courier-tag" data-c="${esc(o.ekspedisi)}">${esc(o.ekspedisi)}</span> <span class="status-text st-${o.status_group}">${esc(o.status || "—")}</span></div><span class="sub">${esc(String(getOrderDate(o)).slice(0, 10))} · ${esc(o.cs || "—")}</span></div>
+          <div class="row" style="margin-top:4px"><div><b>${esc(o.nama || "—")}</b> <span class="sub">${esc(o.no_hp || "")}</span></div><span class="mono">${formatRupiah(o.harga)}</span></div>
+          <div class="sub one">${esc(o.nama_barang || "—")} — ${esc([o.alamat_detail, o.kecamatan, o.kota].filter(Boolean).join(", "))}</div>
+          <div class="acts"><button class="pill" data-a="open">Lacak Paket</button>
+            <a class="pill" target="_blank" rel="noopener" href="${esc(buildWaUrl(o.no_hp, buildWaResiMsg(o)))}">Kirim Resi</a>
+            <a class="pill" target="_blank" rel="noopener" title="Info paket sedang diantar" href="${esc(buildWaUrl(o.no_hp, buildWaDeliveryMsg(o)))}">🚚</a>
+            <button class="pill" data-a="copy">Salin</button><button class="pill" data-a="open" style="margin-left:auto">Detail</button></div>
         </div>`).join("") || note("Tidak ada data resi yang cocok.");
-      btn.classList.toggle("hidden", lacakRows.length >= lacakTotal);
-      body.querySelectorAll("[data-resi]").forEach((el) => el.addEventListener("click", () => {
-        const ord = lacakRows.find((x) => x.resi === el.dataset.resi);
-        if (ord) openDrawer(ord);
+      body.querySelectorAll("[data-a]").forEach((el) => el.addEventListener("click", () => {
+        const o = lacakRows[el.closest("[data-i]").dataset.i];
+        if (el.dataset.a === "copy") navigator.clipboard.writeText(o.resi).then(() => toast("Resi disalin"));
+        else openDrawer(o);
       }));
+      btn.classList.toggle("hidden", lacakRows.length >= lacakTotal);
     }
 
     $("btnMore").addEventListener("click", () => renderLacak(true));
@@ -1572,8 +1617,107 @@
       }));
     }
 
+    function buildTrackingLink(sumber, resi) {
+      if (!resi) return '#';
+      var r = encodeURIComponent(String(resi).trim());
+      if ((sumber || '').toLowerCase() === 'mengantar') {
+        return 'https://app.mengantar.com/tracking/' + r;
+      }
+      return 'https://spx.co.id/detail/' + r;
+    }
+
+    function normalizePhone(phone) {
+      var digits = String(phone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.indexOf('0') === 0) return '62' + digits.slice(1);
+      if (digits.indexOf('8') === 0) return '62' + digits;
+      return digits;
+    }
+
+    function buildWaUrl(phone, text) {
+      var p = normalizePhone(phone);
+      var enc = encodeURIComponent(text);
+      return p ? 'https://api.whatsapp.com/send?phone=' + p + '&text=' + enc : 'https://api.whatsapp.com/send?text=' + enc;
+    }
+
+    function buildWaResiMsg(o) {
+      return 'Halo Kak ' + (o.nama || '') + ' \uD83D\uDC4B\n\n' +
+        '\uD83D\uDCE6 Nomor Resi Pesanan ' + (o.nama_barang || 'Paket') + ':\n' +
+        o.resi + '\n\n' +
+        'Mohon pastikan nomor resi pada paket sama dengan nomor di atas saat paket diterima.\n\n' +
+        'Cek posisi paket di sini:\n' +
+        buildTrackingLink(o.sumber, o.resi) + '\n\n' +
+        'Terima kasih \uD83D\uDE4F';
+    }
+
+    function buildWaDeliveryMsg(o) {
+      var kurir = (o.sumber || '').toLowerCase() === 'mengantar' ? 'Mengantar' : 'SPX/Shopee';
+      var totalCod = 'Rp' + Number(o.harga || 0).toLocaleString('id-ID');
+      return 'Sedang Diantar! \uD83D\uDE0A\n' +
+        'PESANAN PUPUK kak ' + (o.nama || '') + ' dari kami sedang diantar kurir ' + kurir + ', rinciannya sbb:\n\n' +
+        '   \uD83E\uDDFENomor resi: \n' +
+        '          *' + o.resi + '*\n\n' +
+        '   \uD83C\uDFECNama toko: \n' +
+        '          Nature Indonesia\n\n' +
+        '   \uD83D\uDCE6Pesanan: \n' +
+        '          ' + (o.nama_barang || 'Paket') + '\n\n' +
+        '   \uD83D\uDCB0Total COD: \n' +
+        '          ' + totalCod + '\n\n' +
+        '\u2705Balas pesan kurir kalau sudah ada\n' +
+        '\u2705Cocokan data dengan paket yang akan diterima\n' +
+        '\u2705Jika ada kendala langsung hubungi kami\n\n' +
+        'Mohon ditunggu paketnya\uD83D\uDE4F\uD83C\uDFFB';
+    }
+
+    
+    let dFrom = "", dTo = "", calMonth = new Date();
+    const fmtD = (d) => new Date(d + "T00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+    function drawCal() {
+      const y = calMonth.getFullYear(), m = calMonth.getMonth();
+      let h = `<button data-m="-1">‹</button><b class="full">${calMonth.toLocaleDateString("id-ID", { month: "long", year: "numeric" })}</b><button data-m="1">›</button>` + ["Mg","Sn","Sl","Rb","Km","Jm","Sb"].map((d) => `<span>${d}</span>`).join("") + "<span></span>".repeat(new Date(y, m, 1).getDay());
+      for (let n = 1; n <= new Date(y, m + 1, 0).getDate(); n++) {
+        const d = `${y}-${String(m + 1).padStart(2, "0")}-${String(n).padStart(2, "0")}`;
+        h += `<button data-d="${d}" class="${d === dFrom || d === dTo ? "end" : d > dFrom && d < dTo ? "in" : ""}">${n}</button>`;
+      }
+      $("cal").innerHTML = h;
+    }
+    function dateLabel() { $("btnDate").textContent = (dFrom ? fmtD(dFrom) + (dTo ? " – " + fmtD(dTo) : "") : "Semua tanggal") + " 📅"; }
+    $("btnDate").addEventListener("click", () => { $("cal").classList.toggle("hidden"); drawCal(); });
+    $("cal").addEventListener("click", (e) => {
+      const { d, m } = e.target.dataset;
+      if (m) calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + Number(m), 1);
+      if (d) {
+        if (!dFrom || dTo || d < dFrom) { dFrom = d; dTo = ""; } else { dTo = d; $("cal").classList.add("hidden"); }
+        dateLabel(); $("btnMore").classList.add("hidden");
+      }
+      drawCal();
+    });
+    $("btnOngoing").addEventListener("click", () => { $("filterStatus").value = "ongoing"; renderLacak(); });
+    $("btnClear").addEventListener("click", () => {
+      ["searchInput", "filterCs", "filterStatus", "filterEkspedisi"].forEach((id) => ($(id).value = ""));
+      dFrom = dTo = ""; dateLabel(); $("cal").classList.add("hidden"); renderLacak();
+    });
+    $("sortBy").addEventListener("change", () => renderLacak());
+
+    function showRetur(o, edit) {
+      const filled = o.alasan_retur || o.catatan_retur || o.foto_bukti_retur;
+      const view = filled && !edit;
+      $("returView").classList.toggle("hidden", !view);
+      $("returForm").classList.toggle("hidden", view);
+      $("btnEditRetur").classList.toggle("hidden", !view);
+      $("btnCancelRetur").classList.toggle("hidden", !(filled && edit));
+      $("returModeBadge").textContent = view ? "" : filled ? "Mode Edit" : "Lengkapi";
+      $("returView").innerHTML = `<div class="sub">Alasan</div><div>${esc(o.alasan_retur || "—")}</div><div class="sub">Catatan</div><div>${esc(o.catatan_retur || "—")}</div>` +
+        (o.foto_bukti_retur ? `<div class="sub">Bukti foto</div><img class="thumb" alt="Bukti retur" src="${esc(o.foto_bukti_retur)}">` : "");
+      const img = $("returView").querySelector("img");
+      if (img) img.addEventListener("click", () => img.classList.toggle("big"));
+    }
+    function openDrawer(order, focusRetur = false) { openDrawerBase(order, focusRetur); showRetur(order, false); }
+    $("btnEditRetur").addEventListener("click", () => showRetur(activeDrawerOrder, true));
+    $("btnCancelRetur").addEventListener("click", () => openDrawer(activeDrawerOrder));
+
     /* DRAWER & LIVE TRACKING SPX */
-    function openDrawer(order, focusRetur = false) {
+    function openDrawerBase(order, focusRetur = false) {
       activeDrawerOrder = order;
       $("drCourier").textContent = order.ekspedisi;
       $("drResi").textContent = order.resi;

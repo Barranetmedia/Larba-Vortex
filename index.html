@@ -872,6 +872,51 @@ html.dark .ambient-bg{background:radial-gradient(90% 60% at 0% 0%,rgba(124,58,23
 #lightbox.on{display:flex}
 #lightbox img{width:100%;height:100%;object-fit:contain}
 @media(max-width:860px){.lacak-grid{grid-template-columns:minmax(0,1fr)}.hero{margin:16px 0 10px}.hero h1{font-size:24px}}
+
+/* ukuran & warna mengikuti larba v1 */
+:root{--accent:#5663D1;--line:rgba(20,16,38,.08)}
+html.dark{--accent:#8B96F2;--line:rgba(227,186,245,.11)}
+.ambient-bg{background:radial-gradient(ellipse 64% 44% at 20% 8%,rgba(111,124,230,.11),transparent 76%),radial-gradient(ellipse 54% 38% at 78% 6%,rgba(196,152,235,.15),transparent 74%),linear-gradient(180deg,#F3EEF9 0%,#F7F4FC 42%,#FAF8FD 100%)!important}
+html.dark .ambient-bg{background:radial-gradient(ellipse 64% 42% at 20% 10%,rgba(111,124,230,.22),transparent 76%),radial-gradient(ellipse 56% 36% at 55% -4%,rgba(155,132,242,.16),transparent 74%),linear-gradient(180deg,#15102B 0%,#0F0B21 40%,#0C0918 100%)!important}
+.hero{margin:32px 0 24px}
+.hero h1{font-size:clamp(22px,6.4vw,32px);letter-spacing:-.02em;margin:16px 0 8px;white-space:nowrap}
+.hero p{font-size:13px}
+.lacak-side .filter-bar{gap:16px 20px}
+.lacak-side .btns{margin-top:6px;gap:8px}
+.lacak-side textarea{font-size:14px}
+.lacak-side .field label{font-size:11px;font-weight:600;letter-spacing:.05em}
+.lacak-side select,.date-wrap>.pill{font-size:13px}
+.date-wrap>.pill::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);align-self:center;margin-right:4px}
+.btns #btnCariResi,.btn-alt,.btn-text{height:40px;padding:0 20px;font-size:12.5px}
+.btns #btnCariResi{background:linear-gradient(135deg,#5663D1,#8C63DF);box-shadow:0 8px 22px -6px rgba(86,99,209,.36);font-weight:700;font-size:13px}
+.btn-alt{background:rgba(20,16,38,.035);border-color:rgba(20,16,38,.09);font-weight:500}
+html.dark .btn-alt{background:rgba(255,255,255,.045);border-color:var(--line)}
+.btn-text{padding:0 10px;font-weight:500}
+.list-head{padding:0 0 10px!important;min-height:44px!important;margin-top:16px}
+.list-head b{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#lacakTableBody>p{font-size:13px}
+#lacakTableBody .item{padding:16px 6px}
+#lacakTableBody .item:nth-child(even){background:rgba(86,99,209,.04)}
+#lacakTableBody .item b{font-size:13.5px}
+#lacakTableBody .sub{font-size:12px}
+#lacakTableBody .row+.row,#lacakTableBody .row+.sub{margin-top:6px!important}
+#lacakTableBody .acts{margin-top:12px;gap:6px}
+#lacakTableBody .pill{font-size:12px;padding:6px 11px;background:rgba(20,16,38,.035)}
+#lacakTableBody .pill.wa{background:#128C4A}
+#lacakTableBody .row .mono.nw{font-size:13px;font-weight:600;color:#D98A1C}
+html.dark #lacakTableBody .row .mono.nw{color:#F6C856}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:7px;vertical-align:2px;background:#D98A1C}
+.dot.d-delivered{background:#0F9F72}.dot.d-retur{background:#D63946}.dot.d-other{background:#8B81A8}
+.rs[data-c="SPX Express"]{color:#D9481F}.rs[data-c="JNE"]{color:#1D4ED8}.rs[data-c="J&T"]{color:#E0101F}.rs[data-c="SiCepat"]{color:#8F0F17}
+html.dark .rs[data-c="SPX Express"]{color:#FF7A59}html.dark .rs[data-c="JNE"]{color:#6EA8FF}html.dark .rs[data-c="J&T"]{color:#FF6B73}html.dark .rs[data-c="SiCepat"]{color:#D9646B}
+@media(max-width:860px){
+.topbar{padding:22px 0 0!important}
+.hero{margin:28px 0 22px}
+.lacak-side .field input,.lacak-side .field select{padding-top:7px;padding-bottom:7px}
+.lacak-side .field label{font-size:11px}
+.lacak-side textarea{height:52px}
+.list-head{margin-top:14px}
+}
 </style>
 </head>
 <body>
@@ -1441,10 +1486,10 @@ html.dark .ambient-bg{background:radial-gradient(90% 60% at 0% 0%,rgba(124,58,23
       if (seq !== lacakSeq) return;
       if (error) { body.innerHTML = note("Gagal mencari: " + esc(error.message)); return; }
       lacakRows = lacakRows.concat(data.map(prep)); lacakTotal = count;
-      $("lacakCount").textContent = lacakTotal.toLocaleString("id-ID") + " resi";
+      $("lacakCount").textContent = lacakTotal.toLocaleString("id-ID") + " hasil";
       body.innerHTML = lacakRows.map((o, i) => `
         <div class="item" data-i="${i}">
-          <div class="row"><div class="one"><span class="courier-tag strip" data-c="${esc(o.ekspedisi)}" title="${esc(o.ekspedisi)}"></span><b class="mono">${esc(o.resi)}</b> <span class="status-text st-${o.status_group}">${esc(o.status || "—")}</span></div><span class="sub nw">${esc(String(getOrderDate(o)).slice(0, 10).split("-").reverse().join("/"))}</span></div>
+          <div class="row"><div class="one"><i class="dot d-${o.status_group}"></i><b class="mono rs" data-c="${esc(o.ekspedisi)}">${esc(o.resi)}</b> <span class="status-text st-${o.status_group}">${esc(o.status || "—")}</span></div><span class="sub nw">${esc(String(getOrderDate(o)).slice(0, 10).split("-").reverse().join("/"))}</span></div>
           <div class="row" style="margin-top:4px"><div class="one"><b>${esc(o.nama || "—")}</b> <span class="sub">${esc(o.no_hp || "")}</span></div><span class="mono nw">${formatRupiah(o.harga)}</span></div>
           <div class="sub one">${esc(o.nama_barang || "—")} — ${esc([o.alamat_detail, o.kecamatan, o.kota].filter(Boolean).join(", "))}</div>
           <div class="acts"><span class="cs">${esc(o.cs || "—")}</span><a class="pill wa" target="_blank" rel="noopener" href="${esc(buildWaUrl(o.no_hp, buildWaResiMsg(o)))}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l1.6-5A8.5 8.5 0 1 1 8 19.400z"/><path d="M9 8c0 4 3 7 7 7l1-2-2.500-1-1 1c-1.500-.600-2.400-1.500-3-3l1-1L10.500 7z" fill="currentColor" stroke="none"/></svg> Kirim Resi</a>

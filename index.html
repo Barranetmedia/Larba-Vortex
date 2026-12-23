@@ -874,8 +874,8 @@ html.dark .ambient-bg{background:radial-gradient(90% 60% at 0% 0%,rgba(124,58,23
 @media(max-width:860px){.lacak-grid{grid-template-columns:minmax(0,1fr)}.hero{margin:16px 0 10px}.hero h1{font-size:24px}}
 
 /* ukuran & warna mengikuti larba v1 */
-:root{--accent:#5663D1;--line:rgba(20,16,38,.08)}
-html.dark{--accent:#8B96F2;--line:rgba(227,186,245,.11)}
+:root{--line:rgba(20,16,38,.08)}
+html.dark{--line:rgba(227,186,245,.11)}
 .ambient-bg{background:radial-gradient(ellipse 64% 44% at 20% 8%,rgba(111,124,230,.11),transparent 76%),radial-gradient(ellipse 54% 38% at 78% 6%,rgba(196,152,235,.15),transparent 74%),linear-gradient(180deg,#F3EEF9 0%,#F7F4FC 42%,#FAF8FD 100%)!important}
 html.dark .ambient-bg{background:radial-gradient(ellipse 64% 42% at 20% 10%,rgba(111,124,230,.22),transparent 76%),radial-gradient(ellipse 56% 36% at 55% -4%,rgba(155,132,242,.16),transparent 74%),linear-gradient(180deg,#15102B 0%,#0F0B21 40%,#0C0918 100%)!important}
 .hero{margin:32px 0 24px}
@@ -917,6 +917,47 @@ html.dark .rs[data-c="SPX Express"]{color:#FF7A59}html.dark .rs[data-c="JNE"]{co
 .lacak-side textarea{height:52px}
 .list-head{margin-top:14px}
 }
+
+.lacak-side select,.date-wrap>.pill{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;height:36px;padding:0 20px 0 0!important;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238B81A8' stroke-width='1.8'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 4px center;font-family:inherit;font-size:13px;font-weight:400;line-height:36px;color:inherit;text-align:left}
+.date-wrap>.pill{display:block;overflow:hidden;text-overflow:ellipsis}
+.date-wrap>.pill::after{display:none}
+.lacak-side .btns{flex-wrap:nowrap;gap:8px;min-width:0}
+.btns #btnCariResi,.btn-alt{padding:0 16px;height:38px;flex-shrink:0}
+.btn-text{padding:0 6px;height:38px}
+.sep{margin:0 8px;color:var(--muted)}
+#lacakTableBody .item{cursor:pointer;padding:14px 0}
+#lacakTableBody .item:nth-child(even){background:rgba(124,77,219,.045);box-shadow:0 0 0 0 transparent}
+#lacakTableBody .pill{font-size:11px;padding:4px 9px;flex-shrink:0}
+#lacakTableBody .cs{flex-shrink:0;overflow:visible;margin-right:4px}
+#lacakTableBody .acts{flex-wrap:wrap;gap:6px}
+.drawer-top{flex-wrap:nowrap;align-items:center}
+.drawer-top>div{flex:1;flex-wrap:nowrap!important;white-space:nowrap;gap:6px!important;overflow:hidden}
+#drCourier{font-size:12px!important;flex-shrink:0}
+#drResi{font-size:12px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#drCopyResi{flex-shrink:0;margin:0!important}
+#drClose{align-self:center!important;font-size:12px}
+.drawer{gap:18px}
+#spxStatusBadge{font-size:10.5px;font-weight:700;letter-spacing:.08em}
+#spxRefreshBtn,#spxExternalLink{font-size:11px!important}
+.spx-headline{font-size:17px;line-height:1.3;margin-top:4px}
+.spx-progress-wrap{margin-top:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.spx-endpoints .ep-label{font-size:9.5px}
+.spx-endpoints .ep-city{font-size:12.5px}
+.spx-bar-track{height:2px}
+#spxLiveBox{font-size:11.5px}
+.tl-item{position:relative;border:0;padding:0 0 16px;gap:10px;font-size:11.5px}
+.tl-item:not(:last-child)::before{content:"";position:absolute;left:3px;top:14px;bottom:-4px;width:1px;background:var(--line)}
+.tl-item *{font-size:11.5px!important}
+.tl-dot{width:7px;height:7px;margin-top:4px}
+.tl-item.latest .tl-dot{width:9px;height:9px;margin-left:-1px}
+@media(max-width:860px){
+.app-shell{padding-left:16px!important;padding-right:16px!important}
+.drawer-backdrop.open{flex-direction:column;justify-content:flex-end;align-items:stretch;background:rgba(10,7,20,.5)}
+.drawer{width:100%!important;height:90vh!important;height:90dvh!important;border-left:0;border-radius:22px 22px 0 0;padding:0 16px 40px!important;animation:sheetUp .28s ease}
+.drawer-top{padding:22px 0 12px!important}
+.drawer-top::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:4px;background:var(--muted);opacity:.35}
+}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
 </style>
 </head>
 <body>
@@ -1489,13 +1530,16 @@ html.dark .rs[data-c="SPX Express"]{color:#FF7A59}html.dark .rs[data-c="JNE"]{co
       $("lacakCount").textContent = lacakTotal.toLocaleString("id-ID") + " hasil";
       body.innerHTML = lacakRows.map((o, i) => `
         <div class="item" data-i="${i}">
-          <div class="row"><div class="one"><i class="dot d-${o.status_group}"></i><b class="mono rs" data-c="${esc(o.ekspedisi)}">${esc(o.resi)}</b> <span class="status-text st-${o.status_group}">${esc(o.status || "—")}</span></div><span class="sub nw">${esc(String(getOrderDate(o)).slice(0, 10).split("-").reverse().join("/"))}</span></div>
+          <div class="row"><div class="one"><b class="mono rs" >${esc(o.resi)}</b><span class="sep">·</span><span class="status-text st-${o.status_group}">${esc(o.status || "—")}</span></div><span class="sub nw">${esc(String(getOrderDate(o)).slice(0, 10).split("-").reverse().join("/"))}</span></div>
           <div class="row" style="margin-top:4px"><div class="one"><b>${esc(o.nama || "—")}</b> <span class="sub">${esc(o.no_hp || "")}</span></div><span class="mono nw">${formatRupiah(o.harga)}</span></div>
           <div class="sub one">${esc(o.nama_barang || "—")} — ${esc([o.alamat_detail, o.kecamatan, o.kota].filter(Boolean).join(", "))}</div>
           <div class="acts"><span class="cs">${esc(o.cs || "—")}</span><a class="pill wa" target="_blank" rel="noopener" href="${esc(buildWaUrl(o.no_hp, buildWaResiMsg(o)))}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l1.6-5A8.5 8.5 0 1 1 8 19.400z"/><path d="M9 8c0 4 3 7 7 7l1-2-2.500-1-1 1c-1.500-.600-2.400-1.500-3-3l1-1L10.500 7z" fill="currentColor" stroke="none"/></svg> Kirim Resi</a>
             <a class="pill" target="_blank" rel="noopener" title="Info paket sedang diantar" href="${esc(buildWaUrl(o.no_hp, buildWaDeliveryMsg(o)))}">🚚</a>
-            <button class="pill" data-a="copy">Salin</button><button class="pill" data-a="open" style="margin-left:auto">Detail</button></div>
+            <button class="pill" data-a="copy">Salin</button></div>
         </div>`).join("") || note("Tidak ada data resi yang cocok.");
+      body.querySelectorAll(".item").forEach((el) => el.addEventListener("click", (e) => {
+        if (!e.target.closest("a,button") && !String(getSelection())) openDrawer(lacakRows[el.dataset.i]);
+      }));
       body.querySelectorAll("[data-a]").forEach((el) => el.addEventListener("click", () => {
         const o = lacakRows[el.closest("[data-i]").dataset.i];
         if (el.dataset.a === "copy") navigator.clipboard.writeText(o.resi).then(() => toast("Resi disalin"));

@@ -958,6 +958,56 @@ html.dark .rs[data-c="SPX Express"]{color:#FF7A59}html.dark .rs[data-c="JNE"]{co
 .drawer-top::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:4px;background:var(--muted);opacity:.35}
 }
 @keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+
+/* salinan tampilan larba v1 */
+#tab-lacak .hero{margin:28px 0 20px}
+#tab-lacak .hero h1{font-size:clamp(22px,6.4vw,28px);margin:16px 0 8px}
+#tab-lacak .hero p{font-size:13px}
+#tab-lacak .secret{font-size:11px;font-weight:600;letter-spacing:.06em;padding:4px 12px}
+#tab-lacak #searchInput{font-size:14px;line-height:1.6;height:40px;min-height:40px!important}
+#tab-lacak .filter-bar{gap:16px 20px}
+#tab-lacak .field label{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+#tab-lacak select,#tab-lacak .date-wrap>.pill{font-size:13px;font-weight:500;height:30px;line-height:30px}
+#tab-lacak .btns{margin-top:8px;gap:10px}
+#tab-lacak #btnCariResi{font-size:13px;padding:0 20px;height:40px}
+#tab-lacak .btn-alt,#tab-lacak .btn-text{font-size:12.5px;height:40px}
+#tab-lacak .list-head b,#tab-lacak #lacakCount{font-size:12px}
+#tab-lacak #lacakCount{font-family:inherit}
+#tab-lacak #lacakTableBody .item{padding:16px 10px;font-size:13px}
+#tab-lacak #lacakTableBody .rs{font-family:inherit;font-size:14px;font-weight:700}
+#tab-lacak #lacakTableBody .item b:not(.rs){font-size:14px;font-weight:600}
+#tab-lacak #lacakTableBody .sub{font-size:12.5px}
+#tab-lacak #lacakTableBody .sub.one{font-size:13px;line-height:1.6}
+#tab-lacak #lacakTableBody .status-text,#tab-lacak #lacakTableBody .sub.nw{font-size:11.5px}
+#tab-lacak #lacakTableBody .row .mono.nw{font-family:inherit;font-size:13px}
+#tab-lacak #lacakTableBody .pill{font-size:12px;font-weight:500;padding:6px 12px}
+#tab-lacak #lacakTableBody .cs{font-size:12px}
+#tab-lacak #lacakTableBody .pill.wa{background:rgba(20,16,38,.035);border-color:var(--line);color:#0F7A45}
+html.dark #tab-lacak #lacakTableBody .pill.wa{background:rgba(255,255,255,.045);color:#6EE7B7}
+.drawer .drawer-receiver{display:none}
+.drawer{font-size:13px;gap:20px}
+#drV1{display:flex;flex-direction:column;gap:20px}
+#drV1 p{margin:0 0 2px;line-height:1.55}
+#drV1 .sec{padding-bottom:16px;border-bottom:1px solid var(--line)}
+#drV1 .lab,.drawer .subhead{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+#drV1 .soft{color:var(--muted)}
+#drV1 .gold{color:#D98A1C}
+#drV1 .dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px}
+#returView{font-size:13px!important;line-height:1.55;display:flex;flex-direction:column;gap:2px}
+#returView .sub{font-size:11px;margin-top:8px}
+#returView .thumb{max-width:96px}
+.drawer .spx-headline{font-size:15px;line-height:1.45}
+.drawer #spxLiveBox{font-size:12.5px}
+.drawer .tl-item{padding:0 0 22px;gap:14px}
+.drawer .tl-item *{font-size:12.5px!important;line-height:1.55}
+.drawer .tl-item>div>div+div{font-size:11px!important;color:var(--muted)}
+.drawer .tl-item.latest>div>div:nth-child(2){color:#D97706!important}
+.drawer .tl-item .tl-loc{margin-top:1px}
+@media(max-width:860px){
+.app-shell{padding-left:18px!important;padding-right:18px!important}
+#tab-lacak #lacakTableBody .item{padding:16px 10px}
+.drawer{padding-left:18px!important;padding-right:18px!important}
+}
 </style>
 </head>
 <body>
@@ -1021,7 +1071,7 @@ html.dark .rs[data-c="SPX Express"]{color:#FF7A59}html.dark .rs[data-c="JNE"]{co
         <div class="filter-bar">
         <div class="field grow">
           <button type="button" id="btnX" aria-label="Hapus isi pencarian">×</button>
-          <textarea rows="2" id="searchInput" placeholder="Cari nama / resi / HP" autocomplete="off" style="resize:vertical;min-height:76px;font-family:inherit"></textarea>
+          <textarea rows="1" id="searchInput" placeholder="Cari nama / resi / HP" autocomplete="off" style="resize:vertical;min-height:76px;font-family:inherit"></textarea>
         </div>
         <div class="field">
           <label for="filterCs">CS</label>
@@ -1190,6 +1240,7 @@ html.dark .rs[data-c="SPX Express"]{color:#FF7A59}html.dark .rs[data-c="JNE"]{co
         <button id="drClose" class="text-btn" style="font-weight: 600;">Tutup</button>
       </div>
 
+      <div id="drV1"></div>
       <div class="drawer-receiver">
         <div>
           <div id="drNama" style="font-size: 18px; font-weight: 700;">—</div>
@@ -1865,7 +1916,17 @@ html.dark .rs[data-c="SPX Express"]{color:#FF7A59}html.dark .rs[data-c="JNE"]{co
       const img = $("returView").querySelector("img");
       if (img) img.addEventListener("click", () => { $("lightbox").querySelector("img").src = img.src; $("lightbox").classList.add("on"); history.pushState({ drawer: true, photo: true }, ""); });
     }
-    function openDrawer(order, focusRetur = false) { openDrawerBase(order, focusRetur); showRetur(order, false); }
+    function openDrawer(order, focusRetur = false) { openDrawerBase(order, focusRetur); showRetur(order, false); showInfo(order); }
+    function showInfo(o) {
+      const alamat = [o.alamat_detail, o.kecamatan, o.kota, o.provinsi].filter(Boolean).join(", ");
+      const dates = [["Create Order", o.create_order], ["Closing Date", o.closing_date], ["Actual Pickup", o.actual_pickup], ["Delivered", o.delivered_time]].filter((d) => d[1]);
+      $("drV1").innerHTML = `<div class="sec"><p class="lab">Penerima &amp; Paket</p>
+        <p><b>${esc(o.nama || "-")}</b>${o.no_hp ? " · " + esc(o.no_hp) : ""}</p>
+        <p class="soft">${esc(alamat || "-")}</p>
+        <p style="margin-top:8px">${esc(o.nama_barang || "-")} · <b class="gold">${formatRupiah(o.harga)}</b></p>
+        <p class="soft">CS: ${esc(o.cs || "-")}${o.no_pesanan ? " · No. Pesanan: " + esc(o.no_pesanan) : ""}</p></div>` +
+        (dates.length ? `<div class="sec dates">${dates.map(([k, v]) => `<div><span class="soft">${k}</span><br>${esc(String(v).slice(0, 10).split("-").reverse().join("/"))}</div>`).join("")}</div>` : "");
+    }
     $("btnEditRetur").addEventListener("click", () => showRetur(activeDrawerOrder, true));
     $("btnCancelRetur").addEventListener("click", () => openDrawer(activeDrawerOrder));
 
@@ -2008,7 +2069,7 @@ html.dark .rs[data-c="SPX Express"]{color:#FF7A59}html.dark .rs[data-c="JNE"]{co
                 <div class="tl-dot"></div>
                 <div>
                   <div style="font-size: 13px; ${i === 0 ? "font-weight: 600;" : ""}">${esc(r.deskripsi)}</div>
-                  <div style="font-size: 11.5px; color: ${i === 0 ? "#D97706" : "var(--faint)"}; margin-top: 3px;">${esc(t)}${r.lokasi ? " · " + esc(r.lokasi) : ""}</div>
+                  <div style="font-size: 11.5px; color: ${i === 0 ? "#D97706" : "var(--faint)"}; margin-top: 3px;">${esc(t)}</div>${r.lokasi ? `<div class="tl-loc">${esc(r.lokasi)}</div>` : ""}
                 </div>
               </div>
             `;

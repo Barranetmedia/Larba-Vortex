@@ -1008,6 +1008,125 @@ html.dark #tab-lacak #lacakTableBody .pill.wa{background:rgba(255,255,255,.045);
 #tab-lacak #lacakTableBody .item{padding:16px 10px}
 .drawer{padding-left:18px!important;padding-right:18px!important}
 }
+
+/* ======================================================================
+   SERAGAMISASI FONT — 3 TAB & DRAWER
+   ====================================================================== */
+:root {
+  --fs-h1: clamp(22px, 3vw, 26px);
+  --fs-section: 12px;
+  --fs-body: 13.5px;
+  --fs-meta: 12.5px;
+  --fs-label: 11px;
+}
+
+body { font-size: var(--fs-body); }
+
+/* Judul & Subjudul Halaman */
+.section-title,
+#tab-lacak .hero h1 {
+  font-size: var(--fs-h1) !important;
+  line-height: 1.25;
+}
+.section-desc,
+#tab-lacak .hero p {
+  font-size: var(--fs-meta) !important;
+}
+
+/* Header Bagian */
+.subhead,
+.box h2,
+#tab-lacak .list-head b,
+#tab-lacak #lacakCount {
+  font-size: var(--fs-section) !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Label Filter & Badge Status */
+.field label,
+#tab-lacak .field label,
+#drV1 .lab {
+  font-size: var(--fs-label) !important;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+.status-text,
+#tab-lacak #lacakTableBody .status-text {
+  font-size: var(--fs-label) !important;
+}
+
+/* Input, Dropdown, Isi Kartu, Tabel, Alasan Retur */
+.field input,
+.field select,
+.field textarea,
+#tab-lacak select,
+#tab-lacak .date-wrap > .pill,
+#tab-lacak #searchInput,
+table.ed-table,
+.reason-top,
+#tab-attention .item,
+#tab-lacak #lacakTableBody .item,
+.drawer {
+  font-size: var(--fs-body) !important;
+}
+
+/* Teks Sekunder / Meta */
+.sub,
+.kpi-sub,
+#tab-lacak #lacakTableBody .sub,
+#tab-lacak #lacakTableBody .sub.one,
+#tab-lacak #lacakTableBody .sub.nw {
+  font-size: var(--fs-meta) !important;
+}
+
+/* Angka & Resi: Plus Jakarta Sans tabular di semua tab */
+.mono,
+#tab-attention .mono,
+#tab-insight .mono {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-body) !important;
+}
+
+/* Switch Tab Attention (Khusus HP) */
+.att-switch {
+  display: none;
+  gap: 22px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 860px) {
+  .att-switch { display: flex; }
+  .att-grid { grid-template-columns: 1fr !important; }
+  .box-body { max-height: none !important; overflow-y: visible !important; }
+  .att-grid [data-att-panel] { display: none; }
+  .att-grid[data-active-panel="risk"] [data-att-panel="risk"],
+  .att-grid[data-active-panel="retur"] [data-att-panel="retur"] { display: block; }
+}
+
+/* Tombol Kembali ke Atas (Lacak Resi) */
+.scroll-top {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 60;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 8px 20px -6px rgba(124, 77, 219, 0.45);
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+.scroll-top:hover { opacity: 0.92; transform: translateY(-2px); }
+@media (max-width: 860px) {
+  .scroll-top { right: 16px; bottom: 20px; width: 40px; height: 40px; }
+}
+
 </style>
 </head>
 <body>
@@ -1124,10 +1243,14 @@ html.dark #tab-lacak #lacakTableBody .pill.wa{background:rgba(255,255,255,.045);
         </div>
       </div>
 
-      <div class="att-grid">
-<section class="box"><h2>Berisiko <span id="attRiskCount" class="mono">0</span></h2><div id="riskBody" class="box-body"></div></section>
-<section class="box"><h2>Retur (belum diisi) <span id="attReturCount" class="mono">0</span></h2><div id="returBody" class="box-body"></div></section>
-</div>
+      <div class="att-switch" aria-label="Pilih daftar perhatian">
+        <button type="button" class="wua" data-att-tab="risk" data-active="true">Berisiko (<span id="attRiskCountMob">0</span>)</button>
+        <button type="button" class="wua" data-att-tab="retur" data-active="false">Retur (<span id="attReturCountMob">0</span>)</button>
+      </div>
+      <div class="att-grid" data-active-panel="risk">
+        <section class="box" data-att-panel="risk"><h2>Berisiko <span id="attRiskCount" class="mono">0</span></h2><div id="riskBody" class="box-body"></div></section>
+        <section class="box" data-att-panel="retur"><h2>Retur (belum diisi) <span id="attReturCount" class="mono">0</span></h2><div id="returBody" class="box-body"></div></section>
+      </div>
 </main>
 <!-- TAB 3: INSIGHT AREA (QUIET EDITORIAL) -->
     <main id="tab-insight" class="hidden">
@@ -1231,13 +1354,22 @@ html.dark #tab-lacak #lacakTableBody .pill.wa{background:rgba(255,255,255,.045);
   <div id="drawerBackdrop" class="drawer-backdrop">
     <aside class="drawer" aria-label="Detail pesanan">
       <div class="drawer-top">
-        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <span id="drCourier" style="font-weight: 700; font-size: 13px; color: var(--accent);">SPX Express</span>
-          <span style="color: var(--faint);">&middot;</span>
-          <span id="drResi" class="mono" style="font-weight: 600;">—</span>
-          <button id="drCopyResi" class="btn-ghost" style="font-size: 12px; margin-left: 4px;">Salin</button>
+        <div style="display:flex;align-items:center;gap:6px;min-width:0;flex:1;">
+          <span id="drCourier" style="font-weight:700;font-size:12px;color:var(--accent);flex-shrink:0;">SPX Express</span>
+          <span style="color:var(--faint);">·</span>
+          <span id="drResi" class="mono" style="font-weight:600;overflow:hidden;text-overflow:ellipsis;">—</span>
         </div>
-        <button id="drClose" class="text-btn" style="font-weight: 600;">Tutup</button>
+        <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
+          <a id="drWaBtn" class="icon-btn" target="_blank" rel="noopener" title="Kirim resi via WhatsApp" aria-label="Kirim resi via WhatsApp" style="color:#128C4A;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-5A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8c0 4 3 7 7 7l1-2-2.5-1-1 1c-1.5-.6-2.4-1.5-3-3l1-1L10.5 7z" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <button id="drCopyResi" class="icon-btn" title="Salin nomor resi" aria-label="Salin nomor resi">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <button id="drClose" class="icon-btn" title="Tutup detail" aria-label="Tutup detail">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
       </div>
 
       <div id="drV1"></div>
@@ -1282,9 +1414,13 @@ html.dark #tab-lacak #lacakTableBody .pill.wa{background:rgba(255,255,255,.045);
       <div id="spxLiveSection">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <span id="spxStatusBadge" class="status-text st-ongoing">MEMUAT…</span>
-          <div style="display: flex; gap: 14px; align-items: center;">
-            <button id="spxRefreshBtn" class="btn-ghost" style="font-size: 12px;">Muat ulang</button>
-            <a id="spxExternalLink" href="#" target="_blank" rel="noopener" style="font-size: 12px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px;">spx.co.id &nearr;</a>
+          <div style="display:flex;gap:4px;align-items:center;">
+            <button id="spxRefreshBtn" class="icon-btn" title="Muat ulang tracking" aria-label="Muat ulang tracking">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            </button>
+            <a id="spxExternalLink" class="icon-btn" href="#" target="_blank" rel="noopener" title="Buka di spx.co.id" aria-label="Buka di spx.co.id">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 14L20 4"/><path d="M20 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4"/></svg>
+            </a>
           </div>
         </div>
         <div id="spxLiveBox" style="margin-top: 10px;"></div>
@@ -1293,6 +1429,10 @@ html.dark #tab-lacak #lacakTableBody .pill.wa{background:rgba(255,255,255,.045);
       
     </aside>
   </div>
+
+  <button id="btnScrollTop" type="button" class="scroll-top hidden" title="Kembali ke atas" aria-label="Kembali ke atas">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
 
   <div id="toast" class="toast"></div>
 
@@ -1460,6 +1600,7 @@ html.dark #tab-lacak #lacakTableBody .pill.wa{background:rgba(255,255,255,.045);
           $("tab-" + t).classList.toggle("hidden", t !== target);
         });
         if (target === "insight") loadInsight();
+        if (typeof toggleScrollTop === "function") toggleScrollTop();
       });
     });
 
@@ -1608,6 +1749,20 @@ html.dark #tab-lacak #lacakTableBody .pill.wa{background:rgba(255,255,255,.045);
     /* TAB 2: NEEDS YOUR ATTENTION */
     $("attCsFilter").addEventListener("change", renderAttention);
 
+    const attGrid = document.querySelector(".att-grid");
+    if (attGrid) {
+      attGrid.dataset.activePanel = activeAttTab;
+      document.querySelectorAll("[data-att-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeAttTab = btn.dataset.attTab;
+          attGrid.dataset.activePanel = activeAttTab;
+          document.querySelectorAll("[data-att-tab]").forEach((b) => {
+            b.dataset.active = b === btn ? "true" : "false";
+          });
+        });
+      });
+    }
+
     function renderAttention() {
       const cs = $("attCsFilter").value;
       const mine = attRows.filter((o) => !cs || (o.cs || "").trim() === cs);
@@ -1631,6 +1786,8 @@ html.dark #tab-lacak #lacakTableBody .pill.wa{background:rgba(255,255,255,.045);
       const empty = `<div class="item sub">Tidak ada pesanan.</div>`;
       $("attRiskCount").textContent = risk.length;
       $("attReturCount").textContent = retur.length;
+      $("attRiskCountMob").textContent = risk.length;
+      $("attReturCountMob").textContent = retur.length;
       $("riskBody").innerHTML = risk.map((o) => card(o, true)).join("") || empty;
       $("returBody").innerHTML = retur.map((o) => card(o, false)).join("") || empty;
       const tab = $("tab-attention");
@@ -1788,8 +1945,28 @@ html.dark #tab-lacak #lacakTableBody .pill.wa{background:rgba(255,255,255,.045);
 
     let geo = null;
     const provKey = (v) => {
-      const k = String(v || "").toUpperCase().replace(/PROVINSI|DAERAH ISTIMEWA|DAERAH KHUSUS( IBUKOTA)?|\bDKI\b|\bD\.?I\.?\b/g, "").replace(/[^A-Z]/g, "");
-      return { NTB: "NUSATENGGARABARAT", NTT: "NUSATENGGARATIMUR", JOGJA: "YOGYAKARTA", JOGJAKARTA: "YOGYAKARTA", KEPRI: "KEPULAUANRIAU", BABEL: "KEPULAUANBANGKABELITUNG", BANGKABELITUNG: "KEPULAUANBANGKABELITUNG", JABAR: "JAWABARAT", JATENG: "JAWATENGAH", JATIM: "JAWATIMUR", NANGGROEACEHDARUSSALAM: "ACEH" }[k] || k;
+      const k = String(v || "")
+        .toUpperCase()
+        .replace(/\bPROVINSI\b|\bPROV\.?/g, "")
+        .replace(/DAERAH ISTIMEWA|DAERAH KHUSUS( IBUKOTA)?/g, "")
+        .replace(/\bD\.?\s*I\.?(?=\s|$)|\bDKI(?=\s|$)/g, "")
+        .replace(/[^A-Z]/g, "");
+      return {
+        NAD: "ACEH",
+        DIACEH: "ACEH",
+        ACEHDARUSSALAM: "ACEH",
+        NANGGROEACEHDARUSSALAM: "ACEH",
+        NTB: "NUSATENGGARABARAT",
+        NTT: "NUSATENGGARATIMUR",
+        JOGJA: "YOGYAKARTA",
+        JOGJAKARTA: "YOGYAKARTA",
+        KEPRI: "KEPULAUANRIAU",
+        BABEL: "KEPULAUANBANGKABELITUNG",
+        BANGKABELITUNG: "KEPULAUANBANGKABELITUNG",
+        JABAR: "JAWABARAT",
+        JATENG: "JAWATENGAH",
+        JATIM: "JAWATIMUR"
+      }[k] || k;
     };
 
     async function drawMap(provCount, prov) {
@@ -1943,6 +2120,7 @@ html.dark #tab-lacak #lacakTableBody .pill.wa{background:rgba(255,255,255,.045);
       $("drProduk").textContent = order.nama_barang || "";
       $("drHarga").textContent = formatRupiah(order.harga);
 
+      $("drWaBtn").href = buildWaUrl(order.no_hp, buildWaResiMsg(order));
       $("spxExternalLink").href = order.ekspedisi === "SPX Express"
         ? `https://spx.co.id/detail/${encodeURIComponent(order.resi)}`
         : "#";
@@ -2117,6 +2295,14 @@ html.dark #tab-lacak #lacakTableBody .pill.wa{background:rgba(255,255,255,.045);
       renderAttention();
       $("drawerBackdrop").classList.remove("open");
     });
+
+    const btnScrollTop = $("btnScrollTop");
+    const toggleScrollTop = () => {
+      const onLacak = !$("tab-lacak").classList.contains("hidden");
+      btnScrollTop.classList.toggle("hidden", !(onLacak && window.scrollY > 420));
+    };
+    window.addEventListener("scroll", toggleScrollTop, { passive: true });
+    btnScrollTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
     initTheme();
     initReturnReasons();
